@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DayMark Business</title>
+  <style>
+    :root{--ink:#07101e;--muted:#64748b;--blue:#246bdb;--pale:#edf4ff;--line:#dbe6f5;--white:#fff;--green:#16875a;--shadow:0 18px 50px rgba(28,55,96,.12)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px Inter,ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:#f8fbff}button,input,select{font:inherit}button,a{cursor:pointer}a{text-decoration:none;color:inherit}
+    .nav{height:72px;padding:0 38px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);position:sticky;top:0;z-index:20}.brand{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:900}.brand-mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;background:var(--blue)}.nav-links{display:flex;align-items:center;gap:26px;color:#52637a;font-size:14px}.nav-links button{border:0;background:none;color:inherit}.btn{border:1px solid transparent;border-radius:9px;padding:11px 16px;font-weight:800}.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(36,107,219,.22)}.btn-secondary{background:#fff;border-color:var(--line);color:var(--ink)}.btn-ghost{background:transparent;color:var(--muted)}
+    .screen{display:none}.screen.active{display:block}.container{max-width:1180px;margin:auto;padding:0 24px}.hero{min-height:610px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;padding-top:44px;padding-bottom:44px}.eyebrow{color:var(--blue);font-weight:850;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.hero h1{font-size:64px;line-height:.98;letter-spacing:-.06em;margin:16px 0 22px}.hero p{font-size:19px;line-height:1.58;color:var(--muted);max-width:540px}.hero-actions{display:flex;gap:12px;margin-top:28px}.preview-shell{border-radius:18px;background:#091626;padding:13px;box-shadow:0 28px 70px rgba(15,49,92,.24);transform:rotate(1deg)}.preview-bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 8px}.preview-bar i{width:7px;height:7px;border-radius:50%;background:#48617c}.preview-app{display:grid;grid-template-columns:150px 1fr;min-height:400px;border-radius:11px;overflow:hidden;background:#eef4fb}.preview-side{background:#102038;color:#b9c9dc;padding:18px}.preview-logo{color:#fff;font-weight:850;margin-bottom:24px}.preview-menu{display:grid;gap:10px;font-size:12px}.preview-menu span{padding:7px 8px;border-radius:6px}.preview-menu span:first-child{background:#1d3f70;color:#fff}.preview-main{padding:22px}.preview-main h3{margin:0 0 5px}.preview-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.preview-stat{background:#fff;border:1px solid #dde7f4;border-radius:9px;padding:14px}.preview-stat small{color:var(--muted)}.preview-stat strong{display:block;font-size:22px;margin-top:8px}.preview-chart{height:190px;margin-top:12px;border-radius:9px;background:#fff;border:1px solid #dde7f4;display:flex;align-items:end;gap:14px;padding:25px}.preview-chart i{flex:1;border-radius:5px 5px 0 0;background:#73a5eb}.preview-chart i:nth-child(1){height:38%}.preview-chart i:nth-child(2){height:62%}.preview-chart i:nth-child(3){height:48%}.preview-chart i:nth-child(4){height:78%}.preview-chart i:nth-child(5){height:68%}.preview-chart i:nth-child(6){height:91%}
+    .band{background:var(--pale);padding:76px 24px}.section-title{text-align:center;max-width:680px;margin:0 auto 38px}.section-title h2{font-size:42px;letter-spacing:-.05em;margin:10px 0}.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.feature{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px}.feature-icon{width:42px;height:42px;border-radius:10px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-size:20px}.feature h3{margin:16px 0 7px}.feature p{margin:0;color:var(--muted);line-height:1.5}
+    .pricing-head{text-align:center;padding:70px 24px 38px}.pricing-head h1{font-size:48px;letter-spacing:-.05em;margin:12px 0}.pricing-grid{max-width:1080px;margin:0 auto 80px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0 24px}.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(27,54,92,.07);display:flex;flex-direction:column}.plan.featured{border:2px solid var(--blue);transform:translateY(-8px)}.plan-badge{color:var(--blue);font-size:12px;font-weight:850;text-transform:uppercase}.plan h2{font-size:24px;margin:8px 0}.price{font-size:44px;font-weight:900;letter-spacing:-.05em}.price span{font-size:14px;color:var(--muted);letter-spacing:0}.plan ul{list-style:none;padding:18px 0;margin:18px 0;border-top:1px solid var(--line);display:grid;gap:12px;flex:1}.plan li:before{content:"✓";color:var(--green);font-weight:900;margin-right:8px}.plan .btn{width:100%}
+    .modal{position:fixed;inset:0;background:rgba(7,16,30,.64);display:grid;place-items:center;padding:20px;z-index:50}.modal[hidden]{display:none}.checkout{width:min(480px,100%);background:#fff;border-radius:16px;padding:26px;box-shadow:var(--shadow)}.checkout h2{margin:8px 0}.demo-note{background:var(--pale);border:1px solid #bed1ee;border-radius:9px;padding:12px;color:#3d5d87;font-size:13px}.checkout-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:6px;margin-top:12px}.field label{font-size:12px;font-weight:800;color:#52637a}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;outline:none}.checkout-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:18px;padding-top:18px}.checkout-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+    .dashboard-shell{min-height:calc(100vh - 72px);display:grid;grid-template-columns:230px 1fr}.club-sidebar{background:#0b1728;color:#cbd7e6;padding:22px 16px;border-right:1px solid #1d3048}.club-sidebar .brand-small{padding:4px 8px 24px;font-weight:900;color:#fff}.club-switch{width:100%;border:1px solid #29425f;border-radius:9px;background:#102038;color:#fff;padding:10px}.club-menu{display:grid;gap:5px;margin-top:22px}.club-menu button{border:0;background:transparent;color:#9fb1c7;text-align:left;padding:11px 12px;border-radius:8px}.club-menu button.active{background:#173b70;color:#fff}.club-menu button:last-child{margin-top:10px}.dashboard-main{min-width:0;padding:28px 34px 50px}.dashboard-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.dashboard-top h1{font-size:29px;letter-spacing:-.03em;margin:4px 0}.club-meta{color:var(--muted)}.status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--green);background:#e8f7ef;border-radius:20px;padding:7px 10px}.status i{width:7px;height:7px;border-radius:50%;background:var(--green)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.metric span{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:27px;margin:8px 0 4px}.metric small{color:var(--green)}.dash-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:14px}.dash-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.dash-card h2{font-size:17px;margin:0 0 16px}.activity{display:grid;gap:10px}.activity-row{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}.activity-row:last-child{border:0}.avatar-mini{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--pale);color:var(--blue);font-weight:850}.activity-row div:last-child{flex:1}.activity-row small{color:var(--muted)}.club-card{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:9px}.club-card b{display:block}.club-card span{color:var(--muted);font-size:12px}.club-card button{float:right;margin-top:-24px}.toast{position:fixed;right:20px;bottom:20px;background:#102a50;color:#fff;border:1px solid #3267a8;padding:13px 16px;border-radius:10px;z-index:60}.toast[hidden]{display:none}
+    @media(max-width:900px){.nav{padding:0 18px}.nav-links a:not(.nav-business):not(.btn){display:none}.hero{grid-template-columns:1fr;gap:35px;padding-top:55px}.hero h1{font-size:52px}.feature-grid{grid-template-columns:1fr 1fr}.pricing-grid{grid-template-columns:1fr}.plan.featured{transform:none}.dashboard-shell{grid-template-columns:74px 1fr}.club-sidebar{padding:18px 9px}.club-sidebar .brand-small,.club-menu button span,.club-sidebar label{display:none}.club-switch{font-size:0;padding:8px}.club-switch option{font-size:14px}.club-menu button{text-align:center;font-size:20px}.metrics{grid-template-columns:1fr 1fr}.dash-grid{grid-template-columns:1fr}}
+    @media(max-width:520px){.nav-links .btn-ghost{display:none}.hero h1{font-size:43px}.preview-shell{transform:none}.preview-app{grid-template-columns:85px 1fr}.preview-side{padding:12px}.preview-stat-grid{grid-template-columns:1fr}.preview-stat:nth-child(n+3){display:none}.feature-grid{grid-template-columns:1fr}.pricing-head h1{font-size:40px}.checkout-row{grid-template-columns:1fr}.dashboard-main{padding:22px 14px}.metrics{grid-template-columns:1fr}.dashboard-top{align-items:flex-start}.club-meta{display:none}}
+  </style>
+  <style>
+    .club-menu button{width:100%;font:inherit;cursor:pointer}.employee-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.employee-summary .metric{padding:18px}.employee-summary .metric strong{font-size:30px}
+    .employee-grid{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.5fr);gap:14px;margin-bottom:14px}.employee-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.employee-card h2{font-size:17px;margin:0 0 14px}.department-list,.employee-list{display:grid;gap:8px}.department-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:10px}.department-row .department-name{flex:1;font-weight:750}.department-row small,.employee-count{color:var(--muted)}.department-actions{display:flex;gap:5px}.department-actions .small{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 7px;color:#52637a}.employee-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}.employee-filters{display:flex;gap:8px;flex:1;min-width:220px}.employee-filters input,.employee-filters select{min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff}.employee-filters input{flex:1}.breakdown-list{display:grid;gap:10px}.breakdown-row{display:grid;grid-template-columns:minmax(90px,140px) 1fr 30px;align-items:center;gap:10px;font-size:13px}.breakdown-track{height:8px;background:#e8eff8;border-radius:20px;overflow:hidden}.breakdown-track span{display:block;height:100%;background:var(--blue);border-radius:inherit}.employee-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px}.employee-avatar{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--pale);color:var(--blue);font-weight:900}.employee-info{min-width:0}.employee-info strong{display:block}.employee-info small{color:var(--muted)}.employee-row-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.employee-status{display:inline-flex;align-items:center;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:800}.employee-status.active{background:#e8f7ef;color:var(--green)}.employee-status.inactive{background:#eff2f6;color:#64748b}.employee-empty{padding:22px;text-align:center;color:var(--muted)}.profile-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.profile-detail{padding:12px;background:var(--soft);border-radius:9px}.profile-detail small{display:block;color:var(--muted);margin-bottom:5px}.profile-detail strong{overflow-wrap:anywhere}.employee-limit-note{font-size:12px;color:var(--muted)}.employee-limit-note.at-limit{color:#b45309}
+    @media(max-width:900px){.employee-grid{grid-template-columns:1fr}.employee-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:520px){.employee-summary{grid-template-columns:1fr}.employee-toolbar,.employee-filters{width:100%}.employee-filters{flex-direction:column}.employee-row{grid-template-columns:38px minmax(0,1fr)}.employee-row-actions{grid-column:1/-1;justify-content:flex-start}.profile-details{grid-template-columns:1fr 1fr}.department-actions .small{font-size:11px}}
+  </style>
+  <style>
+    .schedule-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.schedule-summary .metric strong{font-size:28px}.schedule-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.schedule-week-label{font-weight:850;margin:0 6px;min-width:180px}.schedule-toolbar select{border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px;max-width:180px}.schedule-week-scroll{overflow-x:auto;padding-bottom:8px}.schedule-week{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:9px;min-width:1090px}.schedule-day{background:#fff;border:1px solid var(--line);border-radius:11px;min-height:245px;padding:10px;display:flex;flex-direction:column;gap:8px}.schedule-day.today{border-color:var(--blue);box-shadow:inset 0 2px var(--blue)}.schedule-day-head{display:flex;justify-content:space-between;align-items:center;gap:5px;border-bottom:1px solid var(--line);padding-bottom:8px}.schedule-day-head strong{font-size:13px}.schedule-day-head small{display:block;color:var(--muted);font-size:11px}.schedule-add-day{border:0;background:var(--pale);color:var(--blue);font-weight:900;border-radius:6px;width:26px;height:26px}.shift-card{border:1px solid #dce6f3;border-left:3px solid var(--blue);border-radius:8px;padding:9px;background:#fbfdff}.shift-card.unassigned{border-left-color:#d58b23;background:#fffaf1}.shift-card.has-warning{border-color:#efc37a}.shift-card-top{display:flex;justify-content:space-between;align-items:start;gap:4px}.shift-person{font-size:12px;font-weight:850;line-height:1.35}.shift-time{font-size:11px;color:#42546b;margin-top:5px}.shift-role{font-size:11px;color:var(--muted);margin-top:3px}.shift-note{font-size:11px;color:#53657c;margin-top:6px;overflow-wrap:anywhere}.shift-warning{color:#945b05;background:#fff2d6;border-radius:6px;padding:5px 6px;font-size:10px;margin-top:6px}.shift-actions{display:flex;gap:5px;margin-top:7px}.shift-actions button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 6px;font-size:10px;color:#52637a}.schedule-empty{color:var(--muted);font-size:11px;padding:8px 2px}.hours-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px}.hours-person{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;padding:10px}.hours-person button{border:0;background:none;color:var(--blue);text-align:left;font-weight:750;padding:0}.hours-person small{color:var(--muted);white-space:nowrap}.schedule-warning{background:#fff7e6;border:1px solid #f3d299;border-radius:8px;color:#895a0a;padding:10px;font-size:13px;line-height:1.4;margin-top:10px}.availability-days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.availability-days label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px}.shift-form-note{font-size:12px;color:var(--muted);margin:12px 0 0}.club-menu button:disabled{opacity:.55;cursor:not-allowed}
+    @media(max-width:900px){.schedule-summary{grid-template-columns:1fr 1fr}.schedule-toolbar select{max-width:100%;flex:1}.schedule-week-label{order:-1;width:100%;margin:2px 0}.schedule-week{min-width:1090px}}
+    @media(max-width:520px){.schedule-summary{grid-template-columns:1fr 1fr}.schedule-summary .metric{padding:12px}.schedule-summary .metric strong{font-size:24px}.availability-days{grid-template-columns:repeat(2,1fr)}.schedule-toolbar .btn{flex:1}.schedule-week{min-width:1090px}}
+  </style>
+  <style>
+    .updates-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.updates-dashboard .dash-card{min-width:0}.update-list,.announcement-feed,.timeoff-list{display:grid;gap:10px}.update-item,.announcement-item,.timeoff-item{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}.update-item h3,.announcement-item h3{margin:0 0 5px;font-size:14px}.update-item p,.announcement-item p{margin:0;color:#52637a;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.update-meta,.announcement-meta,.timeoff-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:var(--muted);font-size:11px;margin-bottom:7px}.update-badge,.request-status{display:inline-flex;align-items:center;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:850;background:#edf4ff;color:#315b91}.update-badge.pinned{background:#fff2d6;color:#895a0a}.request-status.pending{background:#fff2d6;color:#895a0a}.request-status.approved{background:#e8f7ef;color:var(--green)}.request-status.rejected{background:#fff0f0;color:#b42318}.updates-header,.updates-toolbar,.updates-actions,.request-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.updates-toolbar{margin-bottom:16px}.updates-toolbar select{border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px}.updates-section{display:grid;gap:14px}.updates-two-column{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.announcement-actions,.request-actions{justify-content:flex-start;margin-top:10px}.announcement-actions button,.request-actions button{border:1px solid var(--line);border-radius:7px;background:#fff;padding:7px 9px;color:#42546b;font-size:12px;font-weight:750}.request-response{width:100%;min-height:58px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-size:13px;margin-top:8px}.timeoff-form .field textarea,.announcement-form .field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;resize:vertical}.request-history-empty{border:1px dashed var(--line);border-radius:9px;padding:18px;text-align:center;color:var(--muted);font-size:13px}.access-role-note{color:var(--muted);font-size:12px;margin:6px 0 0}
+    @media(max-width:900px){.updates-dashboard,.updates-two-column{grid-template-columns:1fr}}
+    @media(max-width:520px){.updates-toolbar{align-items:flex-start}.updates-toolbar select{width:100%}.updates-actions .btn{flex:1}.update-item,.announcement-item,.timeoff-item{padding:10px}}
+  </style>
+  <style>
+    .schedule-grid-scroll{overflow:auto;max-height:68vh;min-height:320px;border:1px solid var(--line);border-radius:10px;background:#fff;overscroll-behavior:contain}.schedule-grid{--schedule-columns:210px repeat(7,minmax(112px,1fr));min-width:994px}.schedule-grid-header,.schedule-grid-row{display:grid;grid-template-columns:var(--schedule-columns);min-width:994px}.schedule-grid-header{position:sticky;top:0;z-index:8;background:#f4f7fb;box-shadow:0 1px 0 var(--line)}.schedule-grid-header>div{min-width:0;padding:11px 9px;border-right:1px solid var(--line);font-size:12px}.schedule-grid-corner{position:sticky;left:0;z-index:10;background:#f4f7fb;font-weight:850}.schedule-day-header{display:grid;gap:3px;text-align:center;font-weight:850}.schedule-day-header small{font-weight:550;color:var(--muted)}.schedule-grid-row{min-height:102px;align-items:stretch}.schedule-grid-row>div{min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.schedule-employee-cell{position:sticky;left:0;z-index:4;display:flex;align-items:flex-start;gap:9px;padding:12px 9px;background:#fff}.schedule-employee-avatar{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--pale);color:var(--blue);font-size:11px;font-weight:900}.schedule-employee-name{min-width:0;font-size:12px;font-weight:850;line-height:1.35;overflow-wrap:anywhere}.schedule-employee-name small{display:block;color:var(--muted);font-size:10px;font-weight:600;margin-top:3px}.schedule-grid-cell{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px;background:#fbfcfe;transition:background .15s,box-shadow .15s}.schedule-grid-cell:hover,.schedule-grid-cell.drop-target{background:#f0f6ff;box-shadow:inset 0 0 0 2px #8db4ed}.schedule-cell-off{flex:1;min-height:62px;display:grid;place-content:center;gap:6px;border:1px dashed #d9e2ef;border-radius:7px;background:transparent;color:#8998aa;font-size:11px}.schedule-cell-off strong{font-size:10px;color:#4773ad}.schedule-cell-add{align-self:flex-end;border:0;border-radius:6px;background:transparent;color:#6682a6;font-size:10px;padding:4px 6px;opacity:.65}.schedule-cell-add:hover{opacity:1;background:#e4efff;color:var(--blue)}.shift-card{min-width:0;max-width:100%;border:1px solid color-mix(in srgb,var(--shift-color,#246bdb) 28%,white);border-left:4px solid var(--shift-color,#246bdb);border-radius:8px;padding:7px;background:color-mix(in srgb,var(--shift-color,#246bdb) 8%,white);cursor:grab;overflow:hidden;transition:transform .15s,box-shadow .15s}.shift-card:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(28,55,96,.12)}.shift-card:active{cursor:grabbing}.shift-card.unassigned{--shift-color:#d58b23}.shift-card.has-warning{border-color:#efc37a}.shift-card-person{display:flex;align-items:center;gap:5px;min-width:0}.shift-card-avatar{width:21px;height:21px;flex:none;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--shift-color,#246bdb);font-size:9px;font-weight:900}.shift-card-person strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}.shift-card-time{margin-top:5px;color:#263c59;font-size:11px;font-weight:850;line-height:1.3;overflow-wrap:anywhere}.shift-card-role,.shift-card-note{margin-top:3px;color:#566b83;font-size:10px;line-height:1.35;overflow-wrap:anywhere}.shift-card-note{font-style:italic}.shift-card .shift-warning{padding:4px 5px;font-size:9px}.shift-card-actions{display:flex;gap:3px;flex-wrap:wrap;margin-top:5px}.shift-card-actions button{border:1px solid rgba(120,140,165,.35);border-radius:5px;background:rgba(255,255,255,.8);padding:3px 5px;color:#40546c;font-size:9px}.schedule-grid-empty{grid-column:1/-1;padding:20px;text-align:center;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line)}.schedule-mobile-day{display:none}.schedule-toolbar #scheduleAddEmployee{white-space:nowrap}
+    @media(max-width:900px){.schedule-grid-scroll{max-height:70vh}.schedule-grid{--schedule-columns:190px repeat(7,minmax(112px,1fr));min-width:974px}.schedule-grid-header,.schedule-grid-row{min-width:974px}.schedule-toolbar #scheduleAddEmployee{flex:1}}
+    @media(max-width:640px){.schedule-mobile-day{display:block;width:100%;max-width:none!important}.schedule-grid-scroll{max-height:70vh;min-height:280px}.schedule-grid-single-day{--schedule-columns:128px minmax(197px,1fr);min-width:325px}.schedule-grid-single-day .schedule-grid-header,.schedule-grid-single-day .schedule-grid-row{grid-template-columns:var(--schedule-columns);min-width:325px}.schedule-grid-row{min-height:88px}.schedule-employee-cell{gap:6px;padding:9px 6px}.schedule-employee-avatar{width:28px;height:28px}.schedule-employee-name{font-size:11px}.schedule-grid-cell{padding:5px}.shift-card{padding:7px}.schedule-toolbar #scheduleAddEmployee{flex:1}.schedule-toolbar #addShift{flex:1}}
+  </style>
+  <style>
+    .schedule-toolbar{display:grid;gap:12px;margin-bottom:14px}
+    .schedule-toolbar-row,.schedule-week-controls,.schedule-filter-controls,.schedule-action-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .schedule-toolbar-row{align-items:flex-end;justify-content:space-between;gap:12px}
+    .schedule-week-controls .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;min-height:38px;white-space:nowrap}
+    .schedule-nav-short{display:none}
+    .schedule-week-label{min-width:0;width:auto;order:0;margin:0 4px;font-weight:850}
+    .schedule-filter-controls{align-items:flex-end}
+    .schedule-filter{display:grid;gap:4px;min-width:145px;color:#52637a;font-size:11px;font-weight:800}
+    .schedule-filter select{width:100%;max-width:none;min-height:38px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 10px;color:#263c59;font:inherit;font-weight:600}
+    .schedule-filter-clear{min-height:38px}
+    .schedule-filter-clear:disabled{cursor:not-allowed;opacity:.5}
+    .schedule-action-controls{margin-left:auto}
+    .schedule-action-controls .btn{min-height:38px}
+    .schedule-help{display:flex;align-items:flex-start;gap:8px;margin:0;padding:10px 12px;border-radius:8px;background:#f4f7fb;color:#52637a;font-size:12px;line-height:1.45}
+    .schedule-help strong{flex:none;color:#315b91}
+    .schedule-mobile-day-filter{display:none}
+    .schedule-week-controls #scheduleToday[aria-pressed="true"]{border-color:#b9ccec;background:#eaf2ff;color:#315b91}
+    .schedule-cell-off{cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+    .schedule-cell-off:hover{border-color:#93b5e5;background:#f0f6ff;color:#426b9f}
+    .schedule-cell-add:focus-visible,.schedule-cell-off:focus-visible,.shift-card:focus-visible,.shift-card-actions button:focus-visible,.schedule-toolbar button:focus-visible,.schedule-toolbar select:focus-visible{outline:3px solid #8db4ed;outline-offset:2px}
+    .shift-card-actions button{min-height:28px;padding:4px 7px;cursor:pointer}
+    .shift-card-actions button:hover{border-color:#9bb8df;background:#f0f6ff;color:#244f8c}
+    @media(max-width:900px){
+      .schedule-toolbar-row{display:grid;grid-template-columns:minmax(0,1fr)}
+      .schedule-week-controls{display:grid;grid-template-columns:auto auto auto minmax(0,1fr)}
+      .schedule-week-label{overflow:hidden;text-align:center;text-overflow:ellipsis;white-space:nowrap}
+      .schedule-filter-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+      .schedule-filter{min-width:0}
+      .schedule-action-controls{margin-left:0}
+    }
+    @media(max-width:640px){
+      .schedule-week-controls{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"label label label" "previous current next"}
+      .schedule-week-label{grid-area:label}
+      .schedule-week-controls #schedulePrevious{grid-area:previous}
+      .schedule-week-controls #scheduleToday{grid-area:current}
+      .schedule-week-controls #scheduleNext{grid-area:next}
+      .schedule-nav-full{display:none}
+      .schedule-nav-short{display:inline}
+      .schedule-week-controls .btn{width:100%;min-width:0;padding:8px 2px;font-size:11px;gap:2px}
+      .schedule-filter-controls{grid-template-columns:minmax(0,1fr)}
+      .schedule-mobile-day-filter{display:grid}
+      .schedule-action-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+      .schedule-action-controls #addShift{grid-column:1/-1}
+      .schedule-action-controls .btn{flex:initial}
+      .schedule-help{display:block;font-size:11px}
+      .schedule-help strong{margin-right:5px}
+    }
+    @media(prefers-reduced-motion:reduce){.schedule-grid-cell,.schedule-cell-off,.shift-card{transition:none}.shift-card:hover{transform:none}}
+  </style>
+</head>
+<body>
+  <header class="nav"><a class="brand" href="landing.html"><span class="brand-mark">✦</span> DayMark <span style="font-weight:500;color:#64748b">Business</span></a><nav class="nav-links"><a href="landing.html">Personal</a><a href="#features" id="businessFeatures">Features</a><button class="btn btn-ghost" id="navPricing">Pricing</button><button class="btn btn-primary" id="navGetStarted">Get started</button></nav></header>
+  <main id="marketing" class="screen active">
+    <section class="container hero"><div><div class="eyebrow">DayMark for teams</div><h1>Run your club.<br><span style="color:var(--blue)">Own the day.</span></h1><p>A professional command center for clubs and growing teams—designed to keep leadership, operations, and the bigger picture in one calm place.</p><div class="hero-actions"><button class="btn btn-primary" id="heroGetStarted">Explore plans</button><button class="btn btn-secondary" id="heroDemo">View demo dashboard</button></div></div>
+      <div class="preview-shell" aria-label="DayMark Business dashboard preview"><div class="preview-bar"><i></i><i></i><i></i></div><div class="preview-app"><aside class="preview-side"><div class="preview-logo">✦ DayMark</div><div class="preview-menu"><span>Overview</span><span>Team</span><span>Schedule</span><span>Reports</span></div></aside><div class="preview-main"><small>WEDNESDAY, NOVEMBER 18</small><h3>Harbor Swim Club</h3><div class="preview-stat-grid"><div class="preview-stat"><small>Members</small><strong>48</strong></div><div class="preview-stat"><small>Attendance</small><strong>92%</strong></div><div class="preview-stat"><small>Locations</small><strong>3</strong></div></div><div class="preview-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+    </section>
+    <section class="band" id="features"><div class="container"><div class="section-title"><div class="eyebrow">Built for modern clubs</div><h2>One clear place to lead.</h2><p style="color:var(--muted)">Bring organization-wide clarity to the work that happens every day.</p></div><div class="feature-grid"><article class="feature"><div class="feature-icon">◫</div><h3>Multiple clubs</h3><p>Keep every organization separate and switch between them instantly.</p></article><article class="feature"><div class="feature-icon">◎</div><h3>Team overview</h3><p>See a focused summary of people, locations, and operational health.</p></article><article class="feature"><div class="feature-icon">▥</div><h3>Clear reports</h3><p>Use polished, at-a-glance metrics to make informed decisions.</p></article><article class="feature"><div class="feature-icon">⚡</div><h3>Built to grow</h3><p>Start small and choose a plan that fits your next stage.</p></article></div></div></section>
+  </main>
+  <main id="pricing" class="screen"><section class="pricing-head"><div class="eyebrow">Simple pricing</div><h1>Choose the right plan.</h1><p style="color:var(--muted);margin:0">Every plan includes multiple Club workspaces.</p></section><section class="pricing-grid" id="pricingGrid"></section></main>
+  <main id="dashboard" class="screen"><div class="dashboard-shell"><aside class="club-sidebar"><div class="brand-small">✦ DayMark</div><label style="display:block;color:#7f96af;font-size:11px;margin:0 8px 7px">ACTIVE CLUB</label><select class="club-switch" id="clubSwitch" aria-label="Switch Club"></select><nav class="club-menu"><button class="active" id="overviewNav" type="button"><b>⌂</b> <span>Overview</span></button><button id="employeesNav" type="button"><b>◎</b> <span>Employees &amp; Departments</span></button><button type="button" disabled title="Not included in this stage"><b>▣</b> <span>Locations</span></button><button type="button" disabled title="Not included in this stage"><b>▥</b> <span>Reports</span></button><button id="createClub" type="button"><b>＋</b> <span>Create Club</span></button></nav></aside><section class="dashboard-main"><div class="dashboard-top"><div><div class="club-meta" id="clubMeta">DAYMARK BUSINESS</div><h1 id="clubTitle">Harbor Swim Club</h1></div><div class="status"><i></i> Demo plan active</div></div><div id="businessOverview"><div class="metrics" id="metrics"></div><div class="dash-grid"><article class="dash-card"><h2>Recent activity</h2><div class="activity" id="activity"></div></article><article class="dash-card"><h2>Your Clubs</h2><div id="clubList"></div></article></div><div id="updatesDashboard" class="updates-dashboard"></div></div><section id="employeesSection" hidden><div class="employee-summary" id="employeeSummary"></div><div class="employee-grid"><article class="employee-card"><h2>Department breakdown</h2><div class="breakdown-list" id="departmentBreakdown"></div></article><article class="employee-card"><div class="employee-toolbar"><div><h2 style="margin-bottom:3px">Departments</h2><div class="employee-count">Manage departments for this Club</div></div><button class="btn btn-secondary" id="addDepartment" type="button">＋ Add department</button></div><div class="department-list" id="departmentList"></div></article></div><article class="employee-card"><div class="employee-toolbar"><div><h2 style="margin-bottom:3px">Employee directory</h2><div class="employee-count" id="employeeLimitText"></div></div><button class="btn btn-primary" id="addEmployee" type="button">＋ Add employee</button></div><div class="employee-filters"><input id="employeeSearch" type="search" placeholder="Search name, email, or job title" aria-label="Search employees"><select id="employeeDepartmentFilter" aria-label="Filter by department"></select><select id="employeeStatusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div><div class="employee-list" id="employeeList"></div></article></section></section></div></main>
+  <div class="modal" id="checkoutModal" hidden><div class="checkout"><div class="eyebrow">Demo checkout</div><h2 id="checkoutTitle">Subscribe to Growth</h2><div class="demo-note">This is a simulated subscription. No payment will be collected.</div><div class="checkout-row"><div class="field"><label>Club name</label><input id="checkoutClub" placeholder="e.g. Harbor Swim Club" required></div><div class="field"><label>Plan</label><input id="checkoutPlan" readonly></div></div><div class="checkout-row"><div class="field"><label>Name on account</label><input id="checkoutName" placeholder="Jordan Lee"></div><div class="field"><label>Email</label><input id="checkoutEmail" type="email" placeholder="jordan@example.com"></div></div><div class="checkout-total"><span>Due today</span><strong id="checkoutPrice">$119.99/month</strong></div><div class="checkout-actions"><button class="btn btn-secondary" id="checkoutCancel">Cancel</button><button class="btn btn-primary" id="checkoutConfirm">Confirm</button></div></div></div>
+  <div class="modal" id="clubModal" hidden><div class="checkout"><div class="eyebrow">New organization</div><h2>Create a Club</h2><div class="field"><label>Club name</label><input id="newClubName" maxlength="60" placeholder="e.g. Northside Tennis Club"></div><div class="field"><label>Club type</label><select id="newClubType"><option>Sports club</option><option>Fitness studio</option><option>Community group</option><option>Professional team</option></select></div><div class="checkout-actions"><button class="btn btn-secondary" id="clubCancel">Cancel</button><button class="btn btn-primary" id="clubCreate">Create Club</button></div></div></div>
+  <div class="modal" id="employeeModal" hidden><form class="checkout" id="employeeForm"><div class="eyebrow" id="employeeFormEyebrow">Employee profile</div><h2 id="employeeFormTitle">Add employee</h2><input id="employeeId" type="hidden"><div class="checkout-row"><div class="field"><label for="employeeName">Name</label><input id="employeeName" maxlength="80" required placeholder="Taylor Brooks"></div><div class="field"><label for="employeeEmail">Email</label><input id="employeeEmail" type="email" maxlength="120" required placeholder="taylor@example.com"></div></div><div class="checkout-row"><div class="field"><label for="employeeJobTitle">Job title</label><input id="employeeJobTitle" maxlength="80" required placeholder="Swim Instructor"></div><div class="field"><label for="employeeDepartment">Department</label><select id="employeeDepartment"></select></div></div><div class="checkout-row"><div class="field"><label for="employeeRate">Hourly pay rate ($)</label><input id="employeeRate" type="number" min="0" max="999.99" step="0.01" required></div><div class="field"><label for="employeeStatus">Employment status</label><select id="employeeStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select></div></div><div class="field"><label for="employeeAccessRole">Workspace access</label><select id="employeeAccessRole"><option value="employee">Employee</option><option value="manager">Manager</option></select></div><div class="checkout-actions"><button class="btn btn-secondary" type="button" id="employeeCancel">Cancel</button><button class="btn btn-primary" type="submit">Save employee</button></div></form></div>
+  <div class="modal" id="employeeDetailModal" hidden><article class="checkout"><div class="eyebrow">Employee profile</div><h2 id="employeeDetailName"></h2><div class="profile-details" id="employeeDetails"></div><div class="checkout-actions"><button class="btn btn-secondary" id="employeeDetailClose" type="button">Close</button><button class="btn btn-primary" id="employeeDetailEdit" type="button">Edit profile</button></div></article></div>
+  <div class="modal" id="departmentModal" hidden><form class="checkout" id="departmentForm"><div class="eyebrow">Club departments</div><h2 id="departmentFormTitle">Add department</h2><input id="departmentId" type="hidden"><div class="field"><label for="departmentName">Department name</label><input id="departmentName" maxlength="60" required placeholder="e.g. Swim Instructors"></div><div class="checkout-actions"><button class="btn btn-secondary" type="button" id="departmentCancel">Cancel</button><button class="btn btn-primary" type="submit">Save department</button></div></form></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <script>
+    const KEY='daymark-business-v1';
+    const plans=[{name:'Basic',price:'0',limit:10,features:['Up to 10 people','Multiple Club workspaces','Business dashboard','Community support']},{name:'Starter',price:'79.99',limit:50,features:['Up to 50 employees','Multiple Club workspaces','Business dashboard','Standard support']},{name:'Growth',price:'119.99',limit:100,features:['Up to 100 employees','Multiple Club workspaces','Business dashboard','Priority support']},{name:'Enterprise',price:'199.99',limit:500,features:['Up to 500 employees','Multiple Club workspaces','Business dashboard','Dedicated support']}];
+    const defaults=[{id:'harbor',name:'Harbor Swim Club',type:'Sports club',members:48,locations:3,attendance:92,color:'#246bdb'},{id:'northside',name:'Northside Tennis Club',type:'Sports club',members:36,locations:2,attendance:88,color:'#16875a'},{id:'studio',name:'Studio 42 Fitness',type:'Fitness studio',members:72,locations:1,attendance:95,color:'#7258d6'}];
+    const departmentNames=['Lifeguards','Front Desk','Management','Maintenance','Swim Instructors'];
+    const demoEmployees={
+      harbor:[['Olivia Chen','olivia.chen@harborswim.example','Head Lifeguard','Lifeguards',22.5,'active'],['Mateo Rivera','mateo.rivera@harborswim.example','Guest Services Associate','Front Desk',18.75,'active'],['Ava Patel','ava.patel@harborswim.example','Club Manager','Management',34,'active'],['Noah Brooks','noah.brooks@harborswim.example','Swim Instructor','Swim Instructors',25,'active'],['Mia Thompson','mia.thompson@harborswim.example','Facilities Technician','Maintenance',23,'inactive']],
+      northside:[['Elijah Stone','elijah.stone@northsidetennis.example','Court Operations Lead','Management',30,'active'],['Sofia Garcia','sofia.garcia@northsidetennis.example','Front Desk Associate','Front Desk',19,'active'],['Caleb Wong','caleb.wong@northsidetennis.example','Facilities Technician','Maintenance',22,'active'],['Grace Bennett','grace.bennett@northsidetennis.example','Lifeguard','Lifeguards',20.5,'active']],
+      studio:[['Harper James','harper.james@studio42.example','Studio Manager','Management',32,'active'],['Ethan Davis','ethan.davis@studio42.example','Swim Instructor','Swim Instructors',26,'active'],['Isabella Moore','isabella.moore@studio42.example','Member Services Associate','Front Desk',19.5,'active'],['Lucas Wilson','lucas.wilson@studio42.example','Facilities Technician','Maintenance',22,'active']],
+      generic:[['Riley Morgan','riley.morgan@daymarkdemo.example','Club Manager','Management',30,'active'],['Casey Jordan','casey.jordan@daymarkdemo.example','Front Desk Associate','Front Desk',19,'active'],['Drew Taylor','drew.taylor@daymarkdemo.example','Swim Instructor','Swim Instructors',24,'active']]
+    };
+    let state={subscription:null,clubs:defaults,active:'harbor'};try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&typeof saved==='object')state={...state,...saved}}catch(e){}
+    let selectedPlan=plans[1];const $=id=>document.getElementById(id);
+    function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+    function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+    function toast(text){const el=$('toast');el.textContent=text;el.hidden=false;clearTimeout(el._timer);el._timer=setTimeout(()=>el.hidden=true,2600)}
+    function escapeHtml(text){const d=document.createElement('div');d.textContent=String(text??'');return d.innerHTML}
+    const weekdayLabels=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    function dateKey(date){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`}
+    function dateFromKey(value){return new Date(`${value}T12:00:00`)}
+    function mondayOf(date,offset=0){const monday=new Date(date.getFullYear(),date.getMonth(),date.getDate(),12);const day=monday.getDay();monday.setDate(monday.getDate()-(day===0?6:day-1)+offset*7);return monday}
+    function shiftWeekDate(dayOffset){const date=mondayOf(new Date());date.setDate(date.getDate()+dayOffset);return dateKey(date)}
+    function demoShiftsForClub(club){
+      const available=club.employees.filter(employee=>employee.status==='active');
+      const lifeguardDepartment=club.departments.find(department=>department.name==='Lifeguards')?.id||'';
+      const templates=[
+        {day:0,index:0,start:'08:00',end:'12:00'},
+        {day:0,index:1,start:'12:00',end:'16:00'},
+        {day:1,index:1,start:'09:00',end:'13:00'},
+        {day:2,index:2,start:'12:00',end:'18:00'},
+        {day:3,index:0,start:'08:00',end:'12:00'},
+        {day:4,index:null,start:'16:00',end:'20:00',departmentId:lifeguardDepartment,role:'Lifeguard'},
+        {day:5,index:3,start:'10:00',end:'14:00'}
+      ];
+      return templates.map((template,index)=>{
+        const employee=template.index===null?null:available[template.index%Math.max(available.length,1)];
+        return {id:`${club.id}-shift-${index+1}`,employeeId:employee?.id||'',date:shiftWeekDate(template.day),start:template.start,end:template.end,departmentId:template.departmentId||employee?.departmentId||'',role:template.role||employee?.jobTitle||'Team member',notes:template.index===null?'Demo open shift — coverage needed':''};
+      });
+    }
+    function dateOffsetKey(offset){
+      const date=new Date();date.setDate(date.getDate()+offset);return dateKey(date);
+    }
+    function demoAnnouncementsForClub(club){
+      const manager=club.employees.find(employee=>employee.accessRole==='manager');
+      return [
+        {id:`${club.id}-announcement-1`,clubId:club.id,title:'Welcome to the new season',message:`We are looking forward to a great season at ${club.name}. Please review the updated team information before your next shift.`,date:dateOffsetKey(-1),pinned:true,publishedBy:manager?.name||'Club Manager'},
+        {id:`${club.id}-announcement-2`,clubId:club.id,title:'Team check-in this week',message:'Please check in with your department lead if you need help or have questions about upcoming operations.',date:dateOffsetKey(-4),pinned:false,publishedBy:manager?.name||'Club Manager'}
+      ];
+    }
+    function demoTimeOffRequestsForClub(club){
+      const employees=club.employees.filter(employee=>employee.status==='active');
+      const requester=employees[0],approvedEmployee=employees[1]||requester;
+      return [
+        {id:`${club.id}-timeoff-1`,clubId:club.id,employeeId:requester?.id||'',startDate:dateOffsetKey(7),endDate:dateOffsetKey(8),reason:'Family commitment',status:'pending',submittedAt:dateOffsetKey(-1),managerNote:'',respondedBy:'',respondedAt:''},
+        {id:`${club.id}-timeoff-2`,clubId:club.id,employeeId:approvedEmployee?.id||'',startDate:dateOffsetKey(2),endDate:dateOffsetKey(2),reason:'Personal appointment',status:'approved',submittedAt:dateOffsetKey(-5),managerNote:'Approved. Thank you for the advance notice.',respondedBy:club.employees.find(employee=>employee.accessRole==='manager')?.name||'Club Manager',respondedAt:dateOffsetKey(-3)}
+      ];
+    }
+    function initializeClubData(club){
+      if(!Array.isArray(club.departments))club.departments=departmentNames.map((name,index)=>({id:`${club.id}-department-${index+1}`,name}));
+      if(!Array.isArray(club.employees)){
+        const samples=demoEmployees[club.id]||demoEmployees.generic;
+        club.employees=samples.map((person,index)=>({id:`${club.id}-employee-${index+1}`,name:person[0],email:person[1],jobTitle:person[2],departmentId:club.departments.find(department=>department.name===person[3])?.id||'',hourlyRate:person[4],status:person[5]}));
+      }
+      club.employees.forEach(employee=>{if(!employee.accessRole)employee.accessRole=/(manager|owner|director|lead|supervisor|administrator)/i.test(employee.jobTitle||'')?'manager':'employee'});
+      club.employees.forEach(employee=>{if(!employee.availability)employee.availability={days:[1,2,3,4,5,6,7],start:'07:00',end:'22:00'}});
+      if(!Array.isArray(club.shifts))club.shifts=demoShiftsForClub(club);
+      if(!Array.isArray(club.announcements))club.announcements=demoAnnouncementsForClub(club);
+      if(!Array.isArray(club.timeOffRequests))club.timeOffRequests=demoTimeOffRequestsForClub(club);
+    }
+    if(!Array.isArray(state.clubs))state.clubs=defaults.map(club=>({...club}));
+    state.clubs.forEach(initializeClubData);
+    if(!state.clubs.some(club=>club.id===state.active))state.active=state.clubs[0]?.id||'';
+    save();
+    function activeClub(){return state.clubs.find(club=>club.id===state.active)||state.clubs[0]}
+    function employeeLimit(){return Number(state.subscription?.limit)||50}
+    function initials(name){return String(name||'').trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0).toUpperCase()).join('')||'?'}
+    function renderPricing(){$('pricingGrid').innerHTML=plans.map((p,i)=>`<article class="plan ${i===2?'featured':''}"><span class="plan-badge">${p.name==='Basic'?'Free forever':i===2?'Most popular':'For growing teams'}</span><h2>${p.name}</h2><div class="price">${p.price==='0'?'Free':`$${p.price}`}<span>${p.price==='0'?'':'/month'}</span></div><p style="color:var(--muted);margin:10px 0 0">Up to ${p.limit} ${p.limit===10?'people':'employees'}</p><ul>${p.features.map(f=>`<li>${f}</li>`).join('')}</ul><button class="btn ${i===2?'btn-primary':'btn-secondary'}" data-subscribe="${p.name}">${p.price==='0'?'Start free':'Subscribe'}</button></article>`).join('');document.querySelectorAll('[data-subscribe]').forEach(b=>b.addEventListener('click',()=>openCheckout(plans.find(p=>p.name===b.dataset.subscribe))))}
+    function openCheckout(plan){selectedPlan=plan;$('checkoutTitle').textContent=plan.price==='0'?'Start with Basic for free':`Subscribe to ${plan.name}`;$('checkoutPlan').value=plan.name;$('checkoutClub').value=(state.clubs.find(c=>c.id===state.active)?.name||'');$('checkoutPrice').textContent=plan.price==='0'?'Free':'$'+plan.price+'/month';$('checkoutModal').hidden=false;$('checkoutClub').focus()}
+    function closeCheckout(){$('checkoutModal').hidden=true}
+    function displayDate(value){
+      if(!value)return 'Date not set';
+      const date=dateFromKey(value);return Number.isNaN(date.getTime())?escapeHtml(value):date.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+    }
+    function employeeName(club,employeeId){return club.employees.find(employee=>employee.id===employeeId)?.name||'Former employee'}
+    function renderBusinessUpdatesDashboard(club){
+      const announcements=[...club.announcements].sort((a,b)=>b.date.localeCompare(a.date));
+      const pinned=announcements.filter(item=>item.pinned).slice(0,3);
+      const pending=[...club.timeOffRequests].filter(item=>item.status==='pending').sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt)).slice(0,3);
+      const approved=[...club.timeOffRequests].filter(item=>item.status==='approved').sort((a,b)=>(b.respondedAt||b.submittedAt).localeCompare(a.respondedAt||a.submittedAt)).slice(0,3);
+      const announcementRows=items=>items.length?items.map(item=>`<div class="update-item"><div class="update-meta"><span>${displayDate(item.date)}</span><span>${escapeHtml(club.name)}</span>${item.pinned?'<span class="update-badge pinned">Pinned</span>':''}</div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.message)}</p></div>`).join(''):'<div class="request-history-empty">No announcements yet.</div>';
+      const requestRows=(items,status)=>items.length?items.map(item=>`<div class="update-item"><div class="update-meta"><span class="request-status ${status}">${status}</span><span>${displayDate(item.startDate)}${item.endDate!==item.startDate?` – ${displayDate(item.endDate)}`:''}</span></div><h3>${escapeHtml(employeeName(club,item.employeeId))}</h3><p>${escapeHtml(item.reason||'No reason provided')}</p></div>`).join(''):'<div class="request-history-empty">None to show.</div>';
+      $('updatesDashboard').innerHTML=`<article class="dash-card"><div class="updates-header"><h2>Recent announcements</h2><button class="btn btn-secondary" type="button" data-updates-open>Open feed</button></div><div class="update-list">${announcementRows(announcements.slice(0,3))}</div></article><article class="dash-card"><div class="updates-header"><h2>Pinned announcements</h2><button class="btn btn-secondary" type="button" data-updates-open>View all</button></div><div class="update-list">${announcementRows(pinned)}</div></article><article class="dash-card"><div class="updates-header"><h2>Pending time off <span class="update-badge">${club.timeOffRequests.filter(item=>item.status==='pending').length}</span></h2><button class="btn btn-secondary" type="button" data-updates-open>Review</button></div><div class="update-list">${requestRows(pending,'pending')}</div></article><article class="dash-card"><div class="updates-header"><h2>Recently approved</h2><button class="btn btn-secondary" type="button" data-updates-open>View requests</button></div><div class="update-list">${requestRows(approved,'approved')}</div></article>`;
+      document.querySelectorAll('[data-updates-open]').forEach(button=>button.onclick=showBusinessUpdates);
+    }
+    function renderDashboard(){
+      const club=activeClub();if(!club)return;
+      $('clubSwitch').innerHTML=state.clubs.map(c=>`<option value="${escapeHtml(c.id)}" ${c.id===club.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
+      const employeeView=!$('employeesSection').hidden,scheduleView=!$('scheduleSection').hidden,updatesView=!$('collaborationSection').hidden;
+      $('clubTitle').textContent=employeeView?'Employees & Departments':scheduleView?'Weekly Scheduling & Shifts':updatesView?'Announcements & Time Off':club.name;
+      $('clubMeta').textContent=employeeView||scheduleView||updatesView?`${club.name} · DAYMARK BUSINESS`:`${club.type.toUpperCase()} · DAYMARK BUSINESS`;
+      $('metrics').innerHTML=`<article class="metric"><span>Team members</span><strong>${club.members}</strong><small>+4 this month</small></article><article class="metric"><span>Locations</span><strong>${club.locations}</strong><small>All operating</small></article><article class="metric"><span>Attendance</span><strong>${club.attendance}%</strong><small>+3% this month</small></article><article class="metric"><span>Plan limit</span><strong>${employeeLimit()}</strong><small>${state.subscription?.name||'Starter'} plan</small></article>`;
+      $('activity').innerHTML=[['J','Jordan Lee','New member profile added','Today'],['M','Morgan Reed','Location report reviewed','Yesterday'],['A','Alex Kim','Club details updated','Nov 16']].map(a=>`<div class="activity-row"><div class="avatar-mini">${a[0]}</div><div><b style="float:none;color:inherit">${a[1]}</b><br><small>${a[2]}</small></div><small>${a[3]}</small></div>`).join('');
+      $('clubList').innerHTML=state.clubs.map(c=>`<div class="club-card"><b>${escapeHtml(c.name)}</b><span>${c.type} · ${c.members} members</span>${c.id===club.id?'<button class="btn btn-secondary" type="button" disabled style="font-size:11px">Active</button>':'<button class="btn btn-secondary" type="button" data-open-club="'+escapeHtml(c.id)+'" style="font-size:11px">Open</button>'}</div>`).join('');
+      document.querySelectorAll('[data-open-club]').forEach(b=>b.addEventListener('click',()=>{state.active=b.dataset.openClub;save();renderDashboard()}));
+      renderBusinessUpdatesDashboard(club);
+      if(employeeView)renderEmployeePage();
+      if(scheduleView)renderSchedulePage();
+      if(updatesView)renderBusinessUpdatesPage();
+    }
+    function showOverview(){ $('businessOverview').hidden=false;$('employeesSection').hidden=true;$('scheduleSection').hidden=true;$('collaborationSection').hidden=true;$('overviewNav').classList.add('active');$('employeesNav').classList.remove('active');$('scheduleNav').classList.remove('active');$('collaborationNav').classList.remove('active');renderDashboard() }
+    function showEmployees(){ $('businessOverview').hidden=true;$('employeesSection').hidden=false;$('scheduleSection').hidden=true;$('collaborationSection').hidden=true;$('overviewNav').classList.remove('active');$('employeesNav').classList.add('active');$('scheduleNav').classList.remove('active');$('collaborationNav').classList.remove('active');renderDashboard() }
+    function renderEmployeePage(){
+      const club=activeClub();if(!club)return;
+      const employees=club.employees, departments=club.departments, activeCount=employees.filter(employee=>employee.status==='active').length, limit=employeeLimit();
+      $('employeeSummary').innerHTML=`<article class="metric"><span>Total employees</span><strong>${employees.length}</strong><small>In this Club</small></article><article class="metric"><span>Active employees</span><strong>${activeCount}</strong><small>${employees.length-activeCount} inactive</small></article><article class="metric"><span>Departments</span><strong>${departments.length}</strong><small>Club-specific</small></article>`;
+      $('departmentBreakdown').innerHTML=departments.length?departments.map(department=>{const count=employees.filter(employee=>employee.departmentId===department.id).length;const width=employees.length?Math.round(count/employees.length*100):0;return `<div class="breakdown-row"><span>${escapeHtml(department.name)}</span><div class="breakdown-track"><span style="width:${width}%"></span></div><strong>${count}</strong></div>`}).join(''):'<div class="employee-empty">No departments yet.</div>';
+      $('departmentList').innerHTML=departments.length?departments.map(department=>`<div class="department-row"><span class="department-name">${escapeHtml(department.name)}</span><small>${employees.filter(employee=>employee.departmentId===department.id).length} employees</small><span class="department-actions"><button class="small" type="button" data-department-edit="${escapeHtml(department.id)}">Rename</button><button class="small" type="button" data-department-delete="${escapeHtml(department.id)}">Delete</button></span></div>`).join(''):'<div class="employee-empty">Create a department to organize employees.</div>';
+      const used=employees.length, atLimit=used>=limit;
+      $('employeeLimitText').textContent=`${used} of ${limit} employee profiles used on the ${state.subscription?.name||'Starter'} plan`;
+      $('employeeLimitText').classList.toggle('at-limit',atLimit);
+      $('addEmployee').disabled=atLimit;$('addEmployee').title=atLimit?'Employee limit reached for this plan':'';
+      const filter=$('employeeDepartmentFilter'), selectedDepartment=filter.value;
+      filter.innerHTML='<option value="">All departments</option>'+departments.map(department=>`<option value="${escapeHtml(department.id)}">${escapeHtml(department.name)}</option>`).join('');
+      if(departments.some(department=>department.id===selectedDepartment))filter.value=selectedDepartment;
+      renderEmployeeList();
+    }
+    function renderEmployeeList(){
+      const club=activeClub();if(!club)return;
+      const query=$('employeeSearch').value.trim().toLowerCase(), departmentId=$('employeeDepartmentFilter').value, status=$('employeeStatusFilter').value;
+      const filtered=club.employees.filter(employee=>{
+        const department=club.departments.find(item=>item.id===employee.departmentId);
+        const haystack=[employee.name,employee.email,employee.jobTitle,department?.name||''].join(' ').toLowerCase();
+        return (!query||haystack.includes(query))&&(!departmentId||employee.departmentId===departmentId)&&(!status||employee.status===status);
+      }).sort((a,b)=>a.name.localeCompare(b.name));
+      $('employeeList').innerHTML=filtered.length?filtered.map(employee=>{const department=club.departments.find(item=>item.id===employee.departmentId);return `<article class="employee-row"><div class="employee-avatar">${escapeHtml(initials(employee.name))}</div><div class="employee-info"><strong>${escapeHtml(employee.name)}</strong><small>${escapeHtml(employee.jobTitle)} · ${escapeHtml(department?.name||'Unassigned')}</small><br><small>${escapeHtml(employee.email)}</small></div><div class="employee-row-actions"><span class="employee-status ${employee.status==='active'?'active':'inactive'}">${employee.status==='active'?'Active':'Inactive'}</span><button class="small" type="button" data-employee-view="${escapeHtml(employee.id)}">Profile</button><button class="small" type="button" data-employee-edit="${escapeHtml(employee.id)}">Edit</button><button class="small" type="button" data-employee-delete="${escapeHtml(employee.id)}">Remove</button></div></article>`}).join(''):'<div class="employee-empty">No employees match these filters.</div>';
+    }
+    function populateEmployeeDepartments(selected=''){
+      const club=activeClub();$('employeeDepartment').innerHTML='<option value="">Unassigned</option>'+club.departments.map(department=>`<option value="${escapeHtml(department.id)}">${escapeHtml(department.name)}</option>`).join('');$('employeeDepartment').value=selected;
+    }
+    function openEmployeeForm(employeeId=''){
+      const club=activeClub(), employee=club.employees.find(item=>item.id===employeeId);
+      if(employeeId&&!employee){toast('Employee profile not found in this Club.');return}
+      if(!employeeId&&club.employees.length>=employeeLimit()){toast(`This plan allows up to ${employeeLimit()} employees. Upgrade the plan to add more.`);return}
+      $('employeeForm').reset();$('employeeId').value=employee?.id||'';populateEmployeeDepartments(employee?.departmentId||'');
+      $('employeeFormTitle').textContent=employee?'Edit employee':'Add employee';$('employeeFormEyebrow').textContent=employee?'Update employee profile':'Employee profile';
+      $('employeeName').value=employee?.name||'';$('employeeEmail').value=employee?.email||'';$('employeeJobTitle').value=employee?.jobTitle||'';$('employeeRate').value=employee?.hourlyRate??'';$('employeeStatus').value=employee?.status||'active';$('employeeAccessRole').value=employee?.accessRole||'employee';
+      $('employeeModal').hidden=false;$('employeeName').focus();
+    }
+    function closeEmployeeForm(){$('employeeModal').hidden=true}
+    function showEmployeeProfile(employeeId){
+      const club=activeClub(),employee=club.employees.find(item=>item.id===employeeId);if(!employee)return;
+      const department=club.departments.find(item=>item.id===employee.departmentId);
+      $('employeeDetailName').textContent=employee.name;$('employeeDetailEdit').dataset.employeeId=employee.id;
+      const availability=employee.availability||{days:[1,2,3,4,5,6,7],start:'07:00',end:'22:00'};
+      $('employeeDetails').innerHTML=`<div class="profile-detail"><small>Email</small><strong>${escapeHtml(employee.email)}</strong></div><div class="profile-detail"><small>Job title</small><strong>${escapeHtml(employee.jobTitle)}</strong></div><div class="profile-detail"><small>Workspace access</small><strong>${employee.accessRole==='manager'?'Manager':'Employee'}</strong></div><div class="profile-detail"><small>Department</small><strong>${escapeHtml(department?.name||'Unassigned')}</strong></div><div class="profile-detail"><small>Hourly pay rate</small><strong>$${Number(employee.hourlyRate).toFixed(2)} / hour</strong></div><div class="profile-detail"><small>Employment status</small><strong>${employee.status==='active'?'Active':'Inactive'}</strong></div><div class="profile-detail"><small>Availability</small><strong>${availability.days.map(day=>weekdayLabels[day-1]?.slice(0,3)).filter(Boolean).join(', ')||'None'} · ${formatClock(availability.start)}–${formatClock(availability.end)}</strong></div><div class="profile-detail"><small>Club</small><strong>${escapeHtml(club.name)}</strong></div>`;
+      $('employeeDetailModal').hidden=false;
+    }
+    function openDepartmentForm(departmentId=''){
+      const department=activeClub().departments.find(item=>item.id===departmentId);
+      $('departmentForm').reset();$('departmentId').value=department?.id||'';$('departmentName').value=department?.name||'';$('departmentFormTitle').textContent=department?'Rename department':'Add department';$('departmentModal').hidden=false;$('departmentName').focus();
+    }
+    let scheduleWeekOffset=0,scheduleMobileDayIndex=(new Date().getDay()+6)%7,scheduleMobileLayout=window.matchMedia('(max-width:640px)').matches;
+    function buildSchedulingInterface(){
+      const nav=document.createElement('button');nav.id='scheduleNav';nav.type='button';nav.setAttribute('aria-label','Weekly Schedule');nav.innerHTML='<b>▦</b> <span>Schedule</span>';
+      $('employeesNav').before(nav);
+      const section=document.createElement('section');section.id='scheduleSection';section.hidden=true;
+      section.innerHTML=`<div class="schedule-summary" id="scheduleSummary"></div>
+        <article class="employee-card"><div class="schedule-toolbar">
+          <div class="schedule-toolbar-row">
+            <div class="schedule-week-controls" aria-label="Week navigation">
+              <button class="btn btn-secondary" id="schedulePrevious" type="button" aria-label="Previous week" title="Previous week"><span aria-hidden="true">←</span><span class="schedule-nav-full">Previous week</span><span class="schedule-nav-short">Prev</span></button>
+              <button class="btn btn-secondary" id="scheduleToday" type="button">This week</button>
+              <button class="btn btn-secondary" id="scheduleNext" type="button" aria-label="Next week" title="Next week"><span class="schedule-nav-full">Next week</span><span class="schedule-nav-short">Next</span><span aria-hidden="true">→</span></button>
+              <strong class="schedule-week-label" id="scheduleWeekLabel" aria-live="polite"></strong>
+            </div>
+            <div class="schedule-filter-controls">
+              <label class="schedule-filter"><span>Department</span><select id="scheduleDepartmentFilter" aria-label="Filter schedule by department"></select></label>
+              <label class="schedule-filter"><span>Employee</span><select id="scheduleEmployeeFilter" aria-label="Show schedule for one employee"><option value="">All employees</option></select></label>
+              <button class="btn btn-secondary schedule-filter-clear" id="clearScheduleFilters" type="button" disabled>Clear filters</button>
+              <label class="schedule-filter schedule-mobile-day-filter"><span>Day</span><select class="schedule-mobile-day" id="scheduleMobileDay" aria-label="Choose schedule day"></select></label>
+            </div>
+            <div class="schedule-action-controls">
+              <button class="btn btn-secondary" id="manageAvailability" type="button">Availability</button>
+              <button class="btn btn-secondary" id="scheduleAddEmployee" type="button">＋ Add employee</button>
+              <button class="btn btn-primary" id="addShift" type="button">＋ Add shift</button>
+            </div>
+          </div>
+          <p class="schedule-help"><strong>Quick tip</strong><span>Select an empty cell to add a shift. Select a shift to edit it; use Copy to prepare a copy for the next day. On desktop, drag a shift to move it to another employee or day.</span></p>
+        </div><div class="schedule-grid-scroll"><div class="schedule-grid" id="scheduleWeek" role="grid" aria-label="Weekly employee schedule"></div></div></article>
+        <article class="employee-card" style="margin-top:14px"><div class="employee-toolbar"><div><h2 style="margin:0">Hours by employee</h2><div class="employee-count">Scheduled hours for this week. Select a person to see their shifts.</div></div></div><div class="hours-grid" id="scheduleEmployeeHours"></div></article>`;
+      document.querySelector('.dashboard-main').append(section);
+      const shiftModal=document.createElement('div');shiftModal.className='modal';shiftModal.id='shiftModal';shiftModal.hidden=true;
+      shiftModal.innerHTML=`<form class="checkout" id="shiftForm"><div class="eyebrow">Weekly schedule</div><h2 id="shiftFormTitle">Create shift</h2><input id="shiftId" type="hidden">
+        <div class="checkout-row"><div class="field"><label for="shiftEmployee">Employee</label><select id="shiftEmployee"><option value="">Unassigned shift</option></select></div><div class="field"><label for="shiftDepartment">Department</label><select id="shiftDepartment" required></select></div></div>
+        <div class="checkout-row"><div class="field"><label for="shiftRole">Job role</label><input id="shiftRole" maxlength="80" required placeholder="Lifeguard"></div><div class="field"><label for="shiftDate">Date</label><input id="shiftDate" type="date" required></div></div>
+        <div class="checkout-row"><div class="field"><label for="shiftStart">Start time</label><input id="shiftStart" type="time" required></div><div class="field"><label for="shiftEnd">End time</label><input id="shiftEnd" type="time" required></div></div>
+        <div class="field"><label for="shiftNotes">Notes (optional)</label><textarea id="shiftNotes" maxlength="500" rows="3" placeholder="Add shift details"></textarea></div>
+        <p class="shift-form-note">Shifts must begin and end on the same day. Availability and overlap checks run automatically.</p><div class="schedule-warning" id="shiftWarning" hidden></div>
+        <div class="checkout-actions"><button class="btn btn-secondary" id="shiftCancel" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save shift</button></div></form>`;
+      document.body.append(shiftModal);
+      const availabilityModal=document.createElement('div');availabilityModal.className='modal';availabilityModal.id='availabilityModal';availabilityModal.hidden=true;
+      availabilityModal.innerHTML=`<form class="checkout" id="availabilityForm"><div class="eyebrow">Employee availability</div><h2>Weekly availability</h2><div class="demo-note">Set the regular days and time range this employee is available. A shift outside these hours will be flagged.</div>
+        <div class="field"><label for="availabilityEmployee">Employee</label><select id="availabilityEmployee"></select></div><div class="field"><label>Available days</label><div class="availability-days" id="availabilityDays"></div></div>
+        <div class="checkout-row"><div class="field"><label for="availabilityStart">Available from</label><input id="availabilityStart" type="time" required></div><div class="field"><label for="availabilityEnd">Available until</label><input id="availabilityEnd" type="time" required></div></div>
+        <div class="schedule-warning" id="availabilityWarning" hidden></div><div class="checkout-actions"><button class="btn btn-secondary" id="availabilityCancel" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save availability</button></div></form>`;
+      document.body.append(availabilityModal);
+      $('availabilityDays').innerHTML=weekdayLabels.map((day,index)=>`<label><input type="checkbox" name="availabilityDay" value="${index+1}"> ${day.slice(0,3)}</label>`).join('');
+      $('scheduleDepartmentFilter').innerHTML='<option value="">All departments</option>';
+      $('availabilityEmployee').onchange=loadAvailabilityForm;
+      $('scheduleNav').onclick=showSchedule;
+    }
+    let selectedWorkspaceUserId='';
+    function buildBusinessUpdatesInterface(){
+      const nav=document.createElement('button');nav.id='collaborationNav';nav.type='button';nav.setAttribute('aria-label','Announcements and Time Off');nav.innerHTML='<b>▤</b> <span>Announcements &amp; Time Off</span>';
+      $('employeesNav').before(nav);
+      const section=document.createElement('section');section.id='collaborationSection';section.hidden=true;
+      section.innerHTML=`<div class="updates-toolbar"><div><div class="eyebrow">Club communication</div><div class="employee-count">Announcements and time-off requests for this Club</div></div><div class="field" style="min-width:220px;margin:0"><label for="workspaceUser">Demo identity</label><select id="workspaceUser" aria-label="Select demo employee"></select><div class="access-role-note" id="workspaceRoleBadge"></div></div></div>
+        <div class="updates-section"><article class="employee-card"><div class="employee-toolbar"><div><h2 style="margin:0">Announcements feed</h2><div class="employee-count">Updates published for this Club</div></div><button class="btn btn-primary" id="addAnnouncement" type="button">＋ New announcement</button></div><div class="announcement-feed" id="announcementFeed"></div></article>
+        <div class="updates-two-column"><article class="employee-card" id="managerAnnouncementCard"><div class="employee-toolbar"><div><h2 style="margin:0">Manage announcements</h2><div class="employee-count">Pin important updates or edit and remove posts</div></div></div><div class="access-role-note">Manager controls are enabled only for a manager identity.</div></article>
+        <article class="employee-card"><h2>Submit a time-off request</h2><form id="timeOffRequestForm" class="timeoff-form"><div class="checkout-row"><div class="field"><label for="timeOffStart">Start date</label><input id="timeOffStart" type="date" required></div><div class="field"><label for="timeOffEnd">End date</label><input id="timeOffEnd" type="date" required></div></div><div class="field"><label for="timeOffReason">Reason (optional)</label><textarea id="timeOffReason" rows="3" maxlength="500" placeholder="Add a note for your manager"></textarea></div><div class="checkout-actions"><button class="btn btn-primary" type="submit">Submit request</button></div><div class="access-role-note" id="timeOffSubmitNote"></div></form></article></div>
+        <article class="employee-card" id="managerRequestsCard"><div class="employee-toolbar"><div><h2 style="margin:0">Time-off requests</h2><div class="employee-count">Review pending requests and see past decisions</div></div></div><div class="timeoff-list" id="managerRequestList"></div></article>
+        <article class="employee-card"><h2>My request history</h2><div class="timeoff-list" id="timeOffHistory"></div></article></div>`;
+      document.querySelector('.dashboard-main').append(section);
+      const modal=document.createElement('div');modal.className='modal';modal.id='announcementModal';modal.hidden=true;
+      modal.innerHTML=`<form class="checkout announcement-form" id="announcementForm"><div class="eyebrow">Club announcement</div><h2 id="announcementFormTitle">New announcement</h2><input id="announcementId" type="hidden"><div class="field"><label for="announcementTitle">Title</label><input id="announcementTitle" maxlength="100" required placeholder="Team update"></div><div class="field"><label for="announcementMessage">Message</label><textarea id="announcementMessage" rows="5" maxlength="2000" required placeholder="Write an update for your team"></textarea></div><div class="field"><label for="announcementDate">Announcement date</label><input id="announcementDate" type="date" required></div><div class="checkout-actions"><button class="btn btn-secondary" type="button" id="announcementCancel">Cancel</button><button class="btn btn-primary" type="submit">Save announcement</button></div></form>`;
+      document.body.append(modal);
+      $('collaborationNav').onclick=showBusinessUpdates;
+    }
+    function activeWorkspaceEmployee(){
+      const club=activeClub();return club?.employees.find(employee=>employee.id===$('workspaceUser')?.value)||null;
+    }
+    function hasManagerAccess(){const employee=activeWorkspaceEmployee();return employee?.accessRole==='manager'&&employee.status==='active'}
+    function announcementCard(club,announcement,manager){
+      return `<article class="announcement-item"><div class="announcement-meta"><span>${displayDate(announcement.date)}</span><span>${escapeHtml(club.name)}</span><span>By ${escapeHtml(announcement.publishedBy||'Club manager')}</span>${announcement.pinned?'<span class="update-badge pinned">Pinned</span>':''}</div><h3>${escapeHtml(announcement.title)}</h3><p>${escapeHtml(announcement.message)}</p>${manager?`<div class="announcement-actions"><button type="button" data-announcement-pin="${escapeHtml(announcement.id)}">${announcement.pinned?'Unpin':'Pin'}</button><button type="button" data-announcement-edit="${escapeHtml(announcement.id)}">Edit</button><button type="button" data-announcement-delete="${escapeHtml(announcement.id)}">Delete</button></div>`:''}</article>`;
+    }
+    function timeOffCard(club,request,manager=false){
+      const response=request.managerNote?`<p><strong>Manager response:</strong> ${escapeHtml(request.managerNote)}</p>`:'';
+      const employee=employeeName(club,request.employeeId);
+      const actions=manager&&request.status==='pending'?`<textarea class="request-response" data-request-note="${escapeHtml(request.id)}" maxlength="500" aria-label="Manager response for ${escapeHtml(employee)}" placeholder="Optional response or note"></textarea><div class="request-actions"><button type="button" data-request-approve="${escapeHtml(request.id)}">Approve</button><button type="button" data-request-reject="${escapeHtml(request.id)}">Reject</button></div>`:'';
+      return `<article class="timeoff-item"><div class="timeoff-meta"><span class="request-status ${escapeHtml(request.status)}">${escapeHtml(request.status)}</span><span>${displayDate(request.startDate)}${request.endDate!==request.startDate?` – ${displayDate(request.endDate)}`:''}</span>${manager?`<span>${escapeHtml(employee)}</span>`:''}</div><p>${escapeHtml(request.reason||'No reason provided')}</p>${request.submittedAt?`<div class="timeoff-meta">Submitted ${displayDate(request.submittedAt)}</div>`:''}${response}${actions}</article>`;
+    }
+    function renderBusinessUpdatesPage(){
+      const club=activeClub();if(!club)return;
+      const employees=club.employees;
+      $('workspaceUser').innerHTML=employees.map(employee=>`<option value="${escapeHtml(employee.id)}">${escapeHtml(employee.name)} · ${employee.accessRole==='manager'?'Manager':'Employee'}</option>`).join('');
+      if(!employees.some(employee=>employee.id===selectedWorkspaceUserId))selectedWorkspaceUserId=employees.find(employee=>employee.accessRole==='manager')?.id||employees[0]?.id||'';
+      $('workspaceUser').value=selectedWorkspaceUserId;
+      const actor=activeWorkspaceEmployee(),manager=hasManagerAccess();
+      $('workspaceRoleBadge').textContent=actor?`Signed in as ${actor.status==='inactive'?'inactive ':''}${actor.accessRole==='manager'?'Club manager':'employee'} (demo)`:'No employee profiles in this Club.';
+      $('addAnnouncement').hidden=!manager;$('managerAnnouncementCard').hidden=!manager;$('managerRequestsCard').hidden=!manager;
+      $('timeOffRequestForm').hidden=!actor||actor.status!=='active';
+      $('timeOffSubmitNote').textContent=!actor?'Add an employee profile to submit a request.':actor.status!=='active'?'Inactive employees cannot submit requests.':'Submitting as '+actor.name+'.';
+      const announcements=[...club.announcements].sort((a,b)=>b.date.localeCompare(a.date));
+      $('announcementFeed').innerHTML=announcements.length?announcements.map(item=>announcementCard(club,item,manager)).join(''):'<div class="request-history-empty">No announcements have been published for this Club.</div>';
+      const requests=[...club.timeOffRequests].sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt));
+      $('managerRequestList').innerHTML=requests.length?requests.map(item=>timeOffCard(club,item,true)).join(''):'<div class="request-history-empty">No time-off requests yet.</div>';
+      const history=actor?requests.filter(item=>item.employeeId===actor.id):[];
+      $('timeOffHistory').innerHTML=history.length?history.map(item=>timeOffCard(club,item,false)).join(''):'<div class="request-history-empty">No time-off requests yet.</div>';
+    }
+    function showBusinessUpdates(){
+      $('businessOverview').hidden=true;$('employeesSection').hidden=true;$('scheduleSection').hidden=true;$('collaborationSection').hidden=false;
+      $('overviewNav').classList.remove('active');$('employeesNav').classList.remove('active');$('scheduleNav').classList.remove('active');$('collaborationNav').classList.add('active');renderDashboard();
+    }
+    function openAnnouncementForm(announcementId=''){
+      if(!hasManagerAccess()){toast('Only Club managers can manage announcements.');return}
+      const club=activeClub(),announcement=club.announcements.find(item=>item.id===announcementId);
+      if(announcementId&&!announcement){toast('Announcement not found in this Club.');return}
+      $('announcementForm').reset();$('announcementId').value=announcement?.id||'';
+      $('announcementFormTitle').textContent=announcement?'Edit announcement':'New announcement';
+      $('announcementTitle').value=announcement?.title||'';$('announcementMessage').value=announcement?.message||'';$('announcementDate').value=announcement?.date||dateKey(new Date());
+      $('announcementModal').hidden=false;$('announcementTitle').focus();
+    }
+    function closeAnnouncementForm(){$('announcementModal').hidden=true}
+    function respondToTimeOffRequest(requestId,status){
+      if(!hasManagerAccess()){toast('Only Club managers can review time-off requests.');return}
+      if(!['approved','rejected'].includes(status)){toast('Choose a valid request decision.');return}
+      const club=activeClub(),request=club.timeOffRequests.find(item=>item.id===requestId);
+      if(!request||request.status!=='pending'){toast('This pending request is no longer available.');return}
+      const response=[...document.querySelectorAll('[data-request-note]')].find(input=>input.dataset.requestNote===requestId)?.value.trim()||'';
+      request.status=status;request.managerNote=response;
+      request.respondedBy=activeWorkspaceEmployee().name;request.respondedAt=dateKey(new Date());
+      save();renderDashboard();toast(`Time-off request ${status}.`);
+    }
+    function scheduleWeekDates(offset=scheduleWeekOffset){
+      const monday=mondayOf(new Date(),offset);
+      return weekdayLabels.map((name,index)=>{const date=new Date(monday);date.setDate(date.getDate()+index);return {name,date,key:dateKey(date)}});
+    }
+    function formatClock(value){
+      if(!value)return '';
+      const [hour,minute]=value.split(':').map(Number),period=hour>=12?'PM':'AM';
+      return `${hour%12||12}:${String(minute).padStart(2,'0')} ${period}`;
+    }
+    function shiftMinutes(shift){const [startHour,startMinute]=shift.start.split(':').map(Number),[endHour,endMinute]=shift.end.split(':').map(Number);return endHour*60+endMinute-startHour*60-startMinute}
+    function formatHours(minutes){const hours=Number((minutes/60).toFixed(2));return `${hours}h`}
+    function weekOffsetFor(dateString){const target=mondayOf(dateFromKey(dateString)),current=mondayOf(new Date());return Math.round((target-current)/(7*24*60*60*1000))}
+    function shiftWarnings(club,shift){
+      if(!shift.employeeId)return [];
+      const employee=club.employees.find(item=>item.id===shift.employeeId);
+      if(!employee)return ['Assigned employee is not in this Club.'];
+      const warnings=[];
+      if(employee.status!=='active')warnings.push('Employee is inactive.');
+      const availability=employee.availability||{days:[1,2,3,4,5,6,7],start:'07:00',end:'22:00'};
+      const weekday=dateFromKey(shift.date).getDay()||7;
+      if(!availability.days.includes(weekday))warnings.push('Employee is not available on this day.');
+      else if(shift.start<availability.start||shift.end>availability.end)warnings.push(`Outside availability (${formatClock(availability.start)}–${formatClock(availability.end)}).`);
+      const overlap=club.shifts.find(other=>other.id!==shift.id&&other.employeeId===shift.employeeId&&other.date===shift.date&&shift.start<other.end&&shift.end>other.start);
+      if(overlap)warnings.push(`Overlaps another shift (${formatClock(overlap.start)}–${formatClock(overlap.end)}).`);
+      return warnings;
+    }
+    const scheduleDepartmentColors=['#246bdb','#16875a','#7258d6','#d58b23','#0f8690','#c2416c'];
+    function scheduleDepartmentColor(club,departmentId){
+      const index=club.departments.findIndex(department=>department.id===departmentId);
+      return scheduleDepartmentColors[index<0?0:index%scheduleDepartmentColors.length];
+    }
+    function scheduleShiftCard(club,shift){
+      const employee=club.employees.find(item=>item.id===shift.employeeId),department=club.departments.find(item=>item.id===shift.departmentId),warnings=shiftWarnings(club,shift);
+      const employeeLabel=employee?.name||'Unfilled shift',shiftLabel=`${employeeLabel}, ${formatClock(shift.start)} to ${formatClock(shift.end)}, ${shift.role||'Shift'}`;
+      return `<article class="shift-card ${shift.employeeId?'':'unassigned'} ${warnings.length?'has-warning':''}" data-shift-card="${escapeHtml(shift.id)}" style="--shift-color:${scheduleDepartmentColor(club,shift.departmentId)}" draggable="true" tabindex="0" title="Select to edit; drag to move" aria-label="${escapeHtml(shiftLabel)}; select or press Enter to edit, drag to move"><div class="shift-card-person"><span class="shift-card-avatar">${escapeHtml(initials(employeeLabel))}</span><strong title="${escapeHtml(employeeLabel)}">${escapeHtml(employeeLabel)}</strong></div><div class="shift-card-time">${formatClock(shift.start)} – ${formatClock(shift.end)} · ${formatHours(Math.max(0,shiftMinutes(shift)))}</div><div class="shift-card-role">${escapeHtml(shift.role||'Team member')}${department?` · ${escapeHtml(department.name)}`:''}</div>${shift.notes?`<div class="shift-card-note">${escapeHtml(shift.notes)}</div>`:''}${warnings.map(warning=>`<div class="shift-warning">${escapeHtml(warning)}</div>`).join('')}<div class="shift-card-actions"><button type="button" title="Edit this shift" aria-label="Edit ${escapeHtml(employeeLabel)}'s shift" data-shift-edit="${escapeHtml(shift.id)}">Edit</button><button type="button" title="Start a copy on the next day" aria-label="Copy ${escapeHtml(employeeLabel)}'s shift to the next day" data-shift-duplicate="${escapeHtml(shift.id)}">Copy</button><button type="button" title="Delete this shift" aria-label="Delete ${escapeHtml(employeeLabel)}'s shift" data-shift-delete="${escapeHtml(shift.id)}">Delete</button></div></article>`;
+    }
+    function renderSchedulePage(){
+      const club=activeClub();if(!club)return;
+      const days=scheduleWeekDates(),start=days[0].key,end=days[6].key;
+      const weekShifts=club.shifts.filter(shift=>shift.date>=start&&shift.date<=end);
+      const totalMinutes=weekShifts.reduce((sum,shift)=>sum+Math.max(0,shiftMinutes(shift)),0);
+      const scheduledEmployees=new Set(weekShifts.filter(shift=>shift.employeeId).map(shift=>shift.employeeId));
+      const unfilled=weekShifts.filter(shift=>!shift.employeeId).length;
+      $('scheduleSummary').innerHTML=`<article class="metric"><span>Total shifts this week</span><strong>${weekShifts.length}</strong><small>Across all departments</small></article><article class="metric"><span>Total scheduled hours</span><strong>${formatHours(totalMinutes)}</strong><small>Includes unfilled shifts</small></article><article class="metric"><span>Scheduled employees</span><strong>${scheduledEmployees.size}</strong><small>With at least one shift</small></article><article class="metric"><span>Unfilled shifts</span><strong>${unfilled}</strong><small>${unfilled?'Coverage needed':'All shifts assigned'}</small></article>`;
+      const first=days[0].date,last=days[6].date;
+      $('scheduleWeekLabel').textContent=`${first.toLocaleDateString(undefined,{month:'short',day:'numeric'})} – ${last.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}`;
+      $('scheduleToday').setAttribute('aria-pressed',String(scheduleWeekOffset===0));
+      const departmentFilter=$('scheduleDepartmentFilter').value,employeeFilter=$('scheduleEmployeeFilter').value;
+      $('scheduleDepartmentFilter').innerHTML='<option value="">All departments</option>'+club.departments.map(department=>`<option value="${escapeHtml(department.id)}">${escapeHtml(department.name)}</option>`).join('');
+      if(club.departments.some(department=>department.id===departmentFilter))$('scheduleDepartmentFilter').value=departmentFilter;
+      $('scheduleEmployeeFilter').innerHTML='<option value="">All employees</option>'+club.employees.map(employee=>`<option value="${escapeHtml(employee.id)}">${escapeHtml(employee.name)}${employee.status==='inactive'?' (Inactive)':''}</option>`).join('');
+      if(club.employees.some(employee=>employee.id===employeeFilter))$('scheduleEmployeeFilter').value=employeeFilter;
+      $('clearScheduleFilters').disabled=!$('scheduleDepartmentFilter').value&&!$('scheduleEmployeeFilter').value;
+      const selectedDepartment=$('scheduleDepartmentFilter').value,selectedEmployee=$('scheduleEmployeeFilter').value;
+      const selectedMobileDay=$('scheduleMobileDay').value;
+      $('scheduleMobileDay').innerHTML=days.map((day,index)=>`<option value="${index}">${day.name} · ${day.date.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</option>`).join('');
+      if(selectedMobileDay!==''&&Number.isInteger(Number(selectedMobileDay)))scheduleMobileDayIndex=Number(selectedMobileDay);
+      else scheduleMobileDayIndex=(new Date().getDay()+6)%7;
+      $('scheduleMobileDay').value=String(scheduleMobileDayIndex);
+      const mobile=window.matchMedia('(max-width:640px)').matches,visibleDays=mobile?[days[scheduleMobileDayIndex]]:days;
+      scheduleMobileLayout=mobile;
+      const grid=$('scheduleWeek');grid.classList.toggle('schedule-grid-single-day',mobile);
+      const headers=visibleDays.map(day=>`<div class="schedule-day-header ${day.key===dateKey(new Date())?'today':''}" role="columnheader"><span>${day.name}</span><small>${day.date.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</small></div>`).join('');
+      const header=`<div class="schedule-grid-header ${mobile?'schedule-grid-single-day':''}" role="row"><div class="schedule-grid-corner" role="columnheader">Employees</div>${headers}</div>`;
+      const employees=club.employees.filter(employee=>(!selectedEmployee||employee.id===selectedEmployee)&&(!selectedDepartment||employee.departmentId===selectedDepartment||weekShifts.some(shift=>shift.employeeId===employee.id&&shift.departmentId===selectedDepartment)));
+      const allRows=[...employees.map(employee=>({employee,employeeId:employee.id,label:employee.name,subLabel:employee.jobTitle,status:employee.status})),...(weekShifts.some(shift=>!shift.employeeId&&(!selectedDepartment||shift.departmentId===selectedDepartment))&&!selectedEmployee?[{employee:null,employeeId:'',label:'Unassigned shifts',subLabel:'Open coverage',status:''}]:[])];
+      const rows=allRows.map(row=>{
+        const rowShifts=weekShifts.filter(shift=>(row.employee?shift.employeeId===row.employeeId:!shift.employeeId)&&(!selectedDepartment||shift.departmentId===selectedDepartment));
+        const hours=rowShifts.reduce((sum,shift)=>sum+Math.max(0,shiftMinutes(shift)),0);
+        const nameCell=`<div class="schedule-employee-cell" role="rowheader"><span class="schedule-employee-avatar">${escapeHtml(initials(row.label))}</span><span class="schedule-employee-name">${escapeHtml(row.label)}<small>${escapeHtml(row.subLabel)}${row.employee?` · ${row.status==='active'?'Active':'Inactive'}`:''}${row.employee?` · ${formatHours(hours)}`:''}</small></span></div>`;
+        const cells=visibleDays.map(day=>{
+          const shifts=rowShifts.filter(shift=>shift.date===day.key).sort((a,b)=>a.start.localeCompare(b.start));
+          const cards=shifts.map(shift=>scheduleShiftCard(club,shift)).join('');
+          return `<div class="schedule-grid-cell" role="gridcell" data-shift-cell data-employee-id="${escapeHtml(row.employeeId)}" data-date="${day.key}" aria-label="${escapeHtml(row.label)}, ${day.name}">${cards}${shifts.length?`<button class="schedule-cell-add" type="button" data-shift-cell-add data-employee-id="${escapeHtml(row.employeeId)}" data-date="${day.key}" aria-label="Add shift for ${escapeHtml(row.label)} on ${day.name}">＋ Add shift</button>`:`<button class="schedule-cell-off" type="button" data-shift-cell-add data-employee-id="${escapeHtml(row.employeeId)}" data-date="${day.key}" aria-label="Create shift for ${escapeHtml(row.label)} on ${day.name}"><span>OFF</span><strong>＋ Add shift</strong></button>`}</div>`;
+        }).join('');
+        return `<div class="schedule-grid-row" role="row">${nameCell}${cells}</div>`;
+      }).join('');
+      const noEmployeeMessage=allRows.length?'':`<div class="schedule-grid-empty">No employees match this schedule filter.</div>`;
+      grid.innerHTML=header+rows+noEmployeeMessage;
+      $('scheduleEmployeeHours').innerHTML=club.employees.length?club.employees.map(employee=>{
+        const employeeShifts=weekShifts.filter(shift=>shift.employeeId===employee.id),minutes=employeeShifts.reduce((sum,shift)=>sum+Math.max(0,shiftMinutes(shift)),0);
+        return `<div class="hours-person"><button type="button" data-schedule-employee="${escapeHtml(employee.id)}">${escapeHtml(employee.name)}</button><small>${employeeShifts.length} shifts · ${formatHours(minutes)}</small></div>`;
+      }).join(''):'<div class="employee-empty">Add employees to see their scheduled hours.</div>';
+    }
+    function showSchedule(){ $('businessOverview').hidden=true;$('employeesSection').hidden=true;$('scheduleSection').hidden=false;$('collaborationSection').hidden=true;$('overviewNav').classList.remove('active');$('employeesNav').classList.remove('active');$('scheduleNav').classList.add('active');$('collaborationNav').classList.remove('active');renderDashboard() }
+    function openShiftForm(shiftId='',date='',employeeId='',template=null){
+      const club=activeClub(),shift=club.shifts.find(item=>item.id===shiftId),values=shift||template;
+      if(shiftId&&!shift){toast('Shift not found in this Club.');return}
+      $('shiftForm').reset();$('shiftId').value=shift?.id||'';$('shiftFormTitle').textContent=shift?'Edit shift':'Create shift';
+      $('shiftEmployee').innerHTML='<option value="">Unassigned shift</option>'+club.employees.map(employee=>`<option value="${escapeHtml(employee.id)}">${escapeHtml(employee.name)}${employee.status==='inactive'?' (Inactive)':''}</option>`).join('');
+      $('shiftDepartment').innerHTML='<option value="">Choose department</option>'+club.departments.map(department=>`<option value="${escapeHtml(department.id)}">${escapeHtml(department.name)}</option>`).join('');
+      $('shiftEmployee').value=values?.employeeId||employeeId||'';$('shiftDepartment').value=values?.departmentId||'';
+      $('shiftRole').value=values?.role||'';$('shiftDate').value=shift?.date||date||dateKey(mondayOf(new Date(),scheduleWeekOffset));
+      $('shiftStart').value=values?.start||'09:00';$('shiftEnd').value=values?.end||'13:00';$('shiftNotes').value=values?.notes||'';
+      $('shiftWarning').hidden=true;$('shiftWarning').textContent='';$('shiftModal').hidden=false;
+      if(!shift&&!template&&$('shiftEmployee').value)applyEmployeeToShift();
+      else updateShiftWarning();
+    }
+    function applyEmployeeToShift(){
+      const employee=activeClub().employees.find(item=>item.id===$('shiftEmployee').value);
+      if(employee){$('shiftDepartment').value=employee.departmentId||'';$('shiftRole').value=employee.jobTitle||''}
+      updateShiftWarning();
+    }
+    function updateShiftWarning(){
+      const date=$('shiftDate').value,start=$('shiftStart').value,end=$('shiftEnd').value;
+      if(start&&end&&end<=start){$('shiftWarning').textContent='End time must be later than start time. Overnight shifts are not supported.';$('shiftWarning').hidden=false;return}
+      if(!date||!start||!end||!$('shiftEmployee').value){$('shiftWarning').hidden=true;return}
+      const warnings=shiftWarnings(activeClub(),{id:$('shiftId').value,employeeId:$('shiftEmployee').value,date,start,end});
+      $('shiftWarning').textContent=warnings.join(' ');$('shiftWarning').hidden=!warnings.length;
+    }
+    function closeShiftForm(){$('shiftModal').hidden=true}
+    function loadAvailabilityForm(){
+      const employee=activeClub().employees.find(item=>item.id===$('availabilityEmployee').value);
+      if(!employee)return;
+      const availability=employee.availability||{days:[1,2,3,4,5,6,7],start:'07:00',end:'22:00'};
+      document.querySelectorAll('[name="availabilityDay"]').forEach(input=>{input.checked=availability.days.includes(Number(input.value))});
+      $('availabilityStart').value=availability.start;$('availabilityEnd').value=availability.end;$('availabilityWarning').hidden=true;
+    }
+    function openAvailabilityForm(){
+      const club=activeClub();if(!club.employees.length){toast('Add employees before setting availability.');return}
+      $('availabilityEmployee').innerHTML=club.employees.map(employee=>`<option value="${escapeHtml(employee.id)}">${escapeHtml(employee.name)}</option>`).join('');
+      $('availabilityEmployee').value=club.employees[0].id;loadAvailabilityForm();$('availabilityModal').hidden=false;
+    }
+    function enterDashboard(){show('dashboard');renderDashboard()}
+    $('navPricing').onclick=()=>show('pricing');$('heroGetStarted').onclick=()=>show('pricing');$('navGetStarted').onclick=()=>show('pricing');$('heroDemo').onclick=()=>state.subscription?enterDashboard():openCheckout(plans[1]);$('businessFeatures').onclick=e=>{e.preventDefault();show('marketing');setTimeout(()=>document.querySelector('.band').scrollIntoView(),20)};
+    buildSchedulingInterface();buildBusinessUpdatesInterface();
+    $('overviewNav').onclick=showOverview;$('employeesNav').onclick=showEmployees;
+    $('workspaceUser').onchange=()=>{selectedWorkspaceUserId=$('workspaceUser').value;renderDashboard()};
+    $('addAnnouncement').onclick=()=>openAnnouncementForm();
+    $('announcementCancel').onclick=closeAnnouncementForm;
+    $('announcementModal').onclick=event=>{if(event.target===event.currentTarget)closeAnnouncementForm()};
+    $('announcementFeed').addEventListener('click',event=>{
+      const button=event.target.closest('button');if(!button)return;
+      if(!hasManagerAccess()){toast('Only Club managers can manage announcements.');return}
+      const club=activeClub();
+      if(button.dataset.announcementPin){
+        const announcement=club.announcements.find(item=>item.id===button.dataset.announcementPin);if(!announcement)return;
+        announcement.pinned=!announcement.pinned;save();renderDashboard();toast(announcement.pinned?'Announcement pinned.':'Announcement unpinned.');
+      }
+      if(button.dataset.announcementEdit)openAnnouncementForm(button.dataset.announcementEdit);
+      if(button.dataset.announcementDelete){
+        const announcement=club.announcements.find(item=>item.id===button.dataset.announcementDelete);if(!announcement)return;
+        if(window.confirm(`Delete "${announcement.title}"?`)){club.announcements=club.announcements.filter(item=>item.id!==announcement.id);save();renderDashboard();toast('Announcement deleted.')}
+      }
+    });
+    $('announcementForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      if(!hasManagerAccess()){toast('Only Club managers can publish announcements.');return}
+      const club=activeClub(),id=$('announcementId').value,title=$('announcementTitle').value.trim(),message=$('announcementMessage').value.trim(),date=$('announcementDate').value;
+      if(!title||!message||!date){toast('Add a title, message, and announcement date.');return}
+      const existing=club.announcements.find(item=>item.id===id);
+      if(id&&!existing){toast('Announcement not found in this Club.');return}
+      const announcement={id:id||`${club.id}-announcement-${Date.now()}`,clubId:club.id,title,message,date,pinned:existing?.pinned||false,publishedBy:existing?.publishedBy||activeWorkspaceEmployee().name};
+      if(existing)club.announcements=club.announcements.map(item=>item.id===id?announcement:item);
+      else club.announcements.push(announcement);
+      save();closeAnnouncementForm();renderDashboard();toast(id?'Announcement updated.':'Announcement published.');
+    });
+    $('timeOffRequestForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      const club=activeClub(),employee=activeWorkspaceEmployee(),startDate=$('timeOffStart').value,endDate=$('timeOffEnd').value;
+      if(!employee||employee.status!=='active'){toast('An active employee identity is required to submit a request.');return}
+      if(!startDate||!endDate||endDate<startDate){toast('Choose valid start and end dates.');return}
+      club.timeOffRequests.push({id:`${club.id}-timeoff-${Date.now()}`,clubId:club.id,employeeId:employee.id,startDate,endDate,reason:$('timeOffReason').value.trim(),status:'pending',submittedAt:dateKey(new Date()),managerNote:'',respondedBy:'',respondedAt:''});
+      save();$('timeOffRequestForm').reset();renderDashboard();toast('Time-off request submitted.');
+    });
+    $('managerRequestList').addEventListener('click',event=>{
+      const button=event.target.closest('button');if(!button)return;
+      if(button.dataset.requestApprove)respondToTimeOffRequest(button.dataset.requestApprove,'approved');
+      if(button.dataset.requestReject)respondToTimeOffRequest(button.dataset.requestReject,'rejected');
+    });
+    window.addEventListener('resize',()=>{
+      const mobile=window.matchMedia('(max-width:640px)').matches;
+      if(mobile!==scheduleMobileLayout){scheduleMobileLayout=mobile;if(!$('scheduleSection').hidden)renderSchedulePage()}
+    });
+    $('schedulePrevious').onclick=()=>{scheduleWeekOffset--;renderSchedulePage()};
+    $('scheduleNext').onclick=()=>{scheduleWeekOffset++;renderSchedulePage()};
+    $('scheduleToday').onclick=()=>{scheduleWeekOffset=0;renderSchedulePage()};
+    $('scheduleDepartmentFilter').onchange=renderSchedulePage;$('scheduleEmployeeFilter').onchange=renderSchedulePage;$('scheduleMobileDay').onchange=()=>{scheduleMobileDayIndex=Number($('scheduleMobileDay').value);renderSchedulePage()};
+    $('clearScheduleFilters').onclick=()=>{$('scheduleDepartmentFilter').value='';$('scheduleEmployeeFilter').value='';renderSchedulePage()};
+    $('addShift').onclick=()=>openShiftForm();
+    $('scheduleAddEmployee').onclick=()=>{showEmployees();openEmployeeForm()};
+    $('manageAvailability').onclick=openAvailabilityForm;
+    $('scheduleEmployeeHours').addEventListener('click',event=>{const button=event.target.closest('[data-schedule-employee]');if(!button)return;$('scheduleEmployeeFilter').value=button.dataset.scheduleEmployee;$('scheduleDepartmentFilter').value='';renderSchedulePage()});
+    $('scheduleWeek').addEventListener('click',event=>{
+      const button=event.target.closest('button');
+      if(button){
+        if(button.dataset.scheduleAdd)openShiftForm('',button.dataset.scheduleAdd);
+        if(button.hasAttribute('data-shift-cell-add'))openShiftForm('',button.dataset.date,button.dataset.employeeId);
+        if(button.dataset.shiftEdit)openShiftForm(button.dataset.shiftEdit);
+        if(button.dataset.shiftDuplicate){
+          const shift=activeClub().shifts.find(item=>item.id===button.dataset.shiftDuplicate);if(!shift)return;
+          const nextDate=dateFromKey(shift.date);nextDate.setDate(nextDate.getDate()+1);
+          openShiftForm('',dateKey(nextDate),shift.employeeId,shift);
+        }
+        if(button.dataset.shiftDelete){
+          const club=activeClub(),shift=club.shifts.find(item=>item.id===button.dataset.shiftDelete);if(!shift)return;
+        if(window.confirm('Delete this shift?')){club.shifts=club.shifts.filter(item=>item.id!==shift.id);save();renderDashboard();toast('Shift deleted.')}
+        }
+        return;
+      }
+      const card=event.target.closest('[data-shift-card]');
+      if(card){openShiftForm(card.dataset.shiftCard);return}
+      const cell=event.target.closest('[data-shift-cell]');
+      if(cell)openShiftForm('',cell.dataset.date,cell.dataset.employeeId);
+    });
+    $('scheduleWeek').addEventListener('keydown',event=>{
+      if((event.key==='Enter'||event.key===' ')&&event.target.matches('[data-shift-card]')){event.preventDefault();openShiftForm(event.target.dataset.shiftCard)}
+    });
+    $('scheduleWeek').addEventListener('dragstart',event=>{
+      const card=event.target.closest('[data-shift-card]');if(!card)return;
+      event.dataTransfer.setData('text/plain',card.dataset.shiftCard);event.dataTransfer.effectAllowed='move';
+    });
+    $('scheduleWeek').addEventListener('dragover',event=>{
+      const cell=event.target.closest('[data-shift-cell]');if(!cell)return;
+      event.preventDefault();event.dataTransfer.dropEffect='move';cell.classList.add('drop-target');
+    });
+    $('scheduleWeek').addEventListener('dragleave',event=>{
+      const cell=event.target.closest('[data-shift-cell]');if(cell&&!cell.contains(event.relatedTarget))cell.classList.remove('drop-target');
+    });
+    $('scheduleWeek').addEventListener('drop',event=>{
+      const cell=event.target.closest('[data-shift-cell]');if(!cell)return;
+      event.preventDefault();cell.classList.remove('drop-target');
+      const club=activeClub(),shift=club.shifts.find(item=>item.id===event.dataTransfer.getData('text/plain'));if(!shift)return;
+      const employeeId=cell.dataset.employeeId||'',employee=club.employees.find(item=>item.id===employeeId);
+      const candidate={...shift,date:cell.dataset.date,employeeId,departmentId:employee?.departmentId||shift.departmentId};
+      const warnings=shiftWarnings(club,candidate);
+      if(warnings.length){toast(`Shift could not be moved: ${warnings.join(' ')}`);return}
+      Object.assign(shift,candidate);scheduleWeekOffset=weekOffsetFor(candidate.date);save();renderDashboard();toast('Shift moved.');
+    });
+    $('scheduleWeek').addEventListener('dragend',()=>document.querySelectorAll('.drop-target').forEach(cell=>cell.classList.remove('drop-target')));
+    $('shiftCancel').onclick=closeShiftForm;$('shiftModal').onclick=event=>{if(event.target===event.currentTarget)closeShiftForm()};
+    $('shiftEmployee').onchange=applyEmployeeToShift;
+    ['shiftDate','shiftStart','shiftEnd'].forEach(id=>$(id).addEventListener('input',updateShiftWarning));
+    $('shiftForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      const club=activeClub(),id=$('shiftId').value,employeeId=$('shiftEmployee').value,date=$('shiftDate').value,start=$('shiftStart').value,end=$('shiftEnd').value,departmentId=$('shiftDepartment').value,role=$('shiftRole').value.trim();
+      if(!date||!start||!end||!departmentId||!role){toast('Complete the date, times, department, and job role.');return}
+      if(end<=start){updateShiftWarning();toast('End time must be later than start time.');return}
+      if(employeeId&&!club.employees.some(employee=>employee.id===employeeId)){toast('Choose an employee from this Club.');return}
+      const candidate={id,employeeId,date,start,end,departmentId,role,notes:$('shiftNotes').value.trim()};
+      const warnings=shiftWarnings(club,candidate);
+      if(warnings.length){$('shiftWarning').textContent=warnings.join(' ');$('shiftWarning').hidden=false;toast('Resolve the availability or overlap warning before saving.');return}
+      const index=club.shifts.findIndex(shift=>shift.id===id);
+      if(index>=0)club.shifts[index]=candidate;
+      else club.shifts.push({...candidate,id:`${club.id}-shift-${Date.now()}`});
+      scheduleWeekOffset=weekOffsetFor(date);save();closeShiftForm();renderDashboard();toast(id?'Shift updated.':'Shift created.');
+    });
+    $('availabilityCancel').onclick=()=>$('availabilityModal').hidden=true;
+    $('availabilityModal').onclick=event=>{if(event.target===event.currentTarget)$('availabilityModal').hidden=true};
+    $('availabilityForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      const club=activeClub(),employee=club.employees.find(item=>item.id===$('availabilityEmployee').value);
+      if(!employee){toast('Select an employee from this Club.');return}
+      const days=[...document.querySelectorAll('[name="availabilityDay"]:checked')].map(input=>Number(input.value)),start=$('availabilityStart').value,end=$('availabilityEnd').value;
+      if(!days.length){$('availabilityWarning').textContent='Select at least one available day.';$('availabilityWarning').hidden=false;return}
+      if(!start||!end||end<=start){$('availabilityWarning').textContent='Availability end time must be later than start time.';$('availabilityWarning').hidden=false;return}
+      employee.availability={days,start,end};save();$('availabilityModal').hidden=true;renderDashboard();toast('Employee availability saved.');
+    });
+    $('checkoutCancel').onclick=closeCheckout;$('checkoutModal').onclick=e=>{if(e.target===e.currentTarget)closeCheckout()};
+    $('checkoutConfirm').onclick=()=>{const name=$('checkoutClub').value.trim();if(!name){toast('Enter a Club name.');$('checkoutClub').focus();return}let club=state.clubs.find(c=>c.id===state.active);if(club)club.name=name;state.subscription={name:selectedPlan.name,price:selectedPlan.price,limit:selectedPlan.limit};save();closeCheckout();enterDashboard();toast(`${selectedPlan.name} plan activated. Welcome to DayMark Business.`)};
+    $('clubSwitch').onchange=e=>{state.active=e.target.value;save();renderDashboard()};
+    $('createClub').onclick=()=>{$('newClubName').value='';$('clubModal').hidden=false;$('newClubName').focus()};
+    $('clubCancel').onclick=()=>{$('clubModal').hidden=true};$('clubModal').onclick=e=>{if(e.target===e.currentTarget)$('clubModal').hidden=true};
+    $('clubCreate').onclick=()=>{const name=$('newClubName').value.trim();if(!name){toast('Enter a Club name.');return}const type=$('newClubType').value;const club={id:'club-'+Date.now(),name,type,members:18,locations:1,attendance:89,color:'#246bdb'};initializeClubData(club);state.clubs.push(club);state.active=club.id;save();$('clubModal').hidden=true;renderDashboard();toast(`${name} created.`)};
+    $('addEmployee').onclick=()=>openEmployeeForm();
+    $('employeeCancel').onclick=closeEmployeeForm;$('employeeModal').onclick=e=>{if(e.target===e.currentTarget)closeEmployeeForm()};
+    $('employeeForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      const club=activeClub(),id=$('employeeId').value,name=$('employeeName').value.trim(),email=$('employeeEmail').value.trim(),jobTitle=$('employeeJobTitle').value.trim(),departmentId=$('employeeDepartment').value,hourlyRate=Number($('employeeRate').value),status=$('employeeStatus').value,accessRole=$('employeeAccessRole').value==='manager'?'manager':'employee';
+      if(!name||!email||!jobTitle||!Number.isFinite(hourlyRate)||hourlyRate<0||hourlyRate>999.99){toast('Check the employee details and hourly rate.');return}
+      const duplicate=club.employees.find(employee=>employee.id!==id&&employee.email.toLowerCase()===email.toLowerCase());
+      if(duplicate){toast('That email is already used by an employee in this Club.');return}
+      const index=club.employees.findIndex(employee=>employee.id===id);
+      const record={id:id||`employee-${Date.now()}`,name,email,jobTitle,departmentId,hourlyRate,status,accessRole,availability:club.employees[index]?.availability||{days:[1,2,3,4,5,6,7],start:'07:00',end:'22:00'}};
+      if(index>=0)club.employees[index]=record;
+      else if(club.employees.length<employeeLimit())club.employees.push(record);
+      else{toast(`This plan allows up to ${employeeLimit()} employees.`);return}
+      save();closeEmployeeForm();renderDashboard();toast(id?'Employee profile updated.':'Employee added.');
+    });
+    $('employeeSearch').addEventListener('input',renderEmployeeList);$('employeeDepartmentFilter').addEventListener('change',renderEmployeeList);$('employeeStatusFilter').addEventListener('change',renderEmployeeList);
+    $('employeeList').addEventListener('click',event=>{
+      const button=event.target.closest('button');if(!button)return;
+      if(button.dataset.employeeView)showEmployeeProfile(button.dataset.employeeView);
+      if(button.dataset.employeeEdit)openEmployeeForm(button.dataset.employeeEdit);
+      if(button.dataset.employeeDelete){
+        const club=activeClub(),employee=club.employees.find(item=>item.id===button.dataset.employeeDelete);if(!employee)return;
+        if(window.confirm(`Remove ${employee.name} from ${club.name}? Assigned shifts will become unfilled.`)){club.employees=club.employees.filter(item=>item.id!==employee.id);club.shifts.forEach(shift=>{if(shift.employeeId===employee.id)shift.employeeId=''});save();renderDashboard();toast('Employee removed.')}
+      }
+    });
+    $('employeeDetailClose').onclick=()=>$('employeeDetailModal').hidden=true;
+    $('employeeDetailModal').onclick=e=>{if(e.target===e.currentTarget)$('employeeDetailModal').hidden=true};
+    $('employeeDetailEdit').onclick=()=>{const id=$('employeeDetailEdit').dataset.employeeId;$('employeeDetailModal').hidden=true;openEmployeeForm(id)};
+    $('addDepartment').onclick=()=>openDepartmentForm();
+    $('departmentCancel').onclick=()=>$('departmentModal').hidden=true;
+    $('departmentModal').onclick=e=>{if(e.target===e.currentTarget)$('departmentModal').hidden=true};
+    $('departmentForm').addEventListener('submit',event=>{
+      event.preventDefault();const club=activeClub(),id=$('departmentId').value,name=$('departmentName').value.trim();
+      if(!name){toast('Enter a department name.');return}
+      if(club.departments.some(department=>department.id!==id&&department.name.toLowerCase()===name.toLowerCase())){toast('A department with that name already exists in this Club.');return}
+      const department=club.departments.find(item=>item.id===id);
+      if(department)department.name=name;
+      else club.departments.push({id:`department-${Date.now()}`,name});
+      save();$('departmentModal').hidden=true;renderDashboard();toast(id?'Department renamed.':'Department created.');
+    });
+    $('departmentList').addEventListener('click',event=>{
+      const button=event.target.closest('button');if(!button)return;
+      if(button.dataset.departmentEdit)openDepartmentForm(button.dataset.departmentEdit);
+      if(button.dataset.departmentDelete){
+        const club=activeClub(),department=club.departments.find(item=>item.id===button.dataset.departmentDelete);if(!department)return;
+        const assigned=club.employees.filter(employee=>employee.departmentId===department.id).length;
+        const reassignment=assigned?` ${assigned} employee${assigned===1?'':'s'} will become unassigned.`:'';
+        if(window.confirm(`Delete ${department.name}?${reassignment}`)){
+          club.departments=club.departments.filter(item=>item.id!==department.id);
+          club.employees.forEach(employee=>{if(employee.departmentId===department.id)employee.departmentId=''});
+          club.shifts.forEach(shift=>{if(shift.departmentId===department.id)shift.departmentId=club.departments[0]?.id||''});
+          save();renderDashboard();toast('Department deleted.');
+        }
+      }
+    });
+    renderPricing();
+    if(location.hash==='#pricing')show('pricing');
+  </script>
+</body>
+</html>
